@@ -1,0 +1,8 @@
+﻿.tools/
+backend/.venv/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+shots/
+design/compact/
+__pycache__/

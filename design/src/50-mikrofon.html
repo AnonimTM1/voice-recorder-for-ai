@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ses Ýazgy — Mikrofon</title>
+<script src="229e244c-ef1b-45d2-bec6-b89c56f8bd85"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 1060px; display: flex; flex-wrap: wrap; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 1 232px; background: #121315; border-right: 1px solid #22252A">
+<dc-import name="Gapdal" aktiw="mikrofon" hint-size="100%,960px"></dc-import>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Ustki" sahypa="Mikrofon" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 1240px; padding: 24px 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Giriş enjamy" style="padding: 20px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Giriş enjamy</h2>
+<button type="button" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 11px; border: 1px solid #2E3238; background: #131518; color: #ECEDEE; text-align: left; font-family: Inter, system-ui, sans-serif; cursor: pointer">
+<span style="width: 38px; height: 38px; flex: none; border-radius: 9px; background: #1F2226; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#ECEDEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">DJI Mic Mini 2</span><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #6EE7A8"><span style="width: 6px; height: 6px; border-radius: 50%; background: #3DD68C"></span>Birikdirildi · USB-C alyjy</span></span>
+<svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8B9199" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #8B9199">Nusga ýygylygy</span>
+<div style="display: flex; padding: 3px; gap: 2px; border-radius: 9px; background: #131518; border: 1px solid #24272C">
+<sc-for list="{{rates}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.p}}" sc-camel-on-click="{{o.pick}}" style="flex: 1; height: 30px; border-radius: 6px; border: none; background: {{o.bg}}; color: {{o.fg}}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer">{{o.l}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #8B9199">Bit çuňlugy</span>
+<div style="display: flex; padding: 3px; gap: 2px; border-radius: 9px; background: #131518; border: 1px solid #24272C">
+<sc-for list="{{bits}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.p}}" sc-camel-on-click="{{o.pick}}" style="flex: 1; height: 30px; border-radius: 6px; border: none; background: {{o.bg}}; color: {{o.fg}}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer">{{o.l}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #8B9199">Kanal</span>
+<div style="display: flex; padding: 3px; gap: 2px; border-radius: 9px; background: #131518; border: 1px solid #24272C">
+<sc-for list="{{chans}}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{o.p}}" sc-camel-on-click="{{o.pick}}" style="flex: 1; height: 30px; border-radius: 6px; border: none; background: {{o.bg}}; color: {{o.fg}}; font-family: Inter, system-ui, sans-serif; font-size: 12px; cursor: pointer">{{o.l}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<span style="font-size: 12px; line-height: 1.5; color: #8B9199">Eksportda Piper üçin 22,05 kHz-e, wav2vec2 üçin 16 kHz-e awtomatik öwrülýär. Asyl ýazgy üýtgemeýär.</span>
+</section>
+
+<section aria-label="Giriş derejesi we gazanç" style="padding: 20px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Giriş derejesi</h2>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: {{statusC}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{statusC}}"></span>{{statusTxt}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; height: 32px; border-radius: 8px; background: #202327; overflow: hidden">
+<div style="position: absolute; left: 70%; width: 20%; top: 0; bottom: 0; background: rgba(61,214,140,0.2)"></div>
+<div style="position: absolute; left: 90%; width: 8.3%; top: 0; bottom: 0; background: rgba(245,192,74,0.14)"></div>
+<div style="position: absolute; left: 98.3%; right: 0; top: 0; bottom: 0; background: rgba(255,94,77,0.32)"></div>
+<div style="position: absolute; left: 0; top: 6px; bottom: 6px; width: {{lvlPct}}%; border-radius: 4px; background: {{lvlC}}; transition: width 0.1s linear"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: {{pkPct}}%; width: 3px; background: {{pkC}}"></div>
+</div>
+<div style="position: relative; height: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7D838B">
+<span style="position: absolute; left: 0">−60</span>
+<span style="position: absolute; left: 33.3%; transform: translateX(-50%)">−40</span>
+<span style="position: absolute; left: 60%; transform: translateX(-50%)">−24</span>
+<span style="position: absolute; left: 70%; transform: translateX(-50%); color: #6EE7A8">−18</span>
+<span style="position: absolute; left: 80%; transform: translateX(-50%)">−12</span>
+<span style="position: absolute; left: 90%; transform: translateX(-50%); color: #6EE7A8">−6</span>
+<span style="position: absolute; right: 0">0 dB</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border-radius: 10px; overflow: hidden; background: #23262B; border: 1px solid #23262B">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: #16181B"><span style="font-size: 11px; color: #8B9199">RMS</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500; color: {{lvlTxtC}}">{{rmsTxt}} dB</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: #16181B"><span style="font-size: 11px; color: #8B9199">Iň ýokary</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500">{{pkTxt}} dB</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: #16181B"><span style="font-size: 11px; color: #8B9199">Klipping</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 500; color: {{clipC}}">{{clipTxt}}</span></div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 13px">Giriş gazanjy</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500">+{{gain}} dB</span></span>
+<input type="range" min="0" max="40" step="1" value="{{gain}}" sc-camel-on-change="{{onGain}}" style="width: 100%; accent-color: #ECEDEE">
+</label>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button type="button" sc-camel-on-click="{{autoGain}}" style="height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Awtomatik sazla</button>
+<span style="font-size: 12px; color: #8B9199">Adaty gürleýşiňizde RMS −18 … −12 dB aralygynda bolsun.</span>
+</div>
+</section>
+
+<section aria-label="Gulaklyk arkaly diňlemek" style="padding: 20px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Gulaklyk arkaly diňlemek</h2>
+<span style="font-size: 12px; color: #8B9199">Öz sesiňizi ýazgy wagtynda eşidiň · gijikme ≈ 12 ms</span>
+</div>
+<button type="button" aria-label="Gulaklyk arkaly diňlemek" aria-pressed="{{monSw.p}}" sc-camel-on-click="{{togMon}}" style="position: relative; width: 42px; height: 24px; flex: none; padding: 0; border-radius: 999px; border: none; background: {{monSw.track}}; cursor: pointer">
+<span style="position: absolute; top: 3px; left: {{monSw.x}}px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span>
+</button>
+</div>
+<label style="display: flex; align-items: center; gap: 14px; opacity: {{monOp}}">
+<span style="font-size: 13px; width: 90px">Ses güýji</span>
+<input type="range" min="0" max="100" value="{{monVol}}" sc-camel-on-change="{{onMonVol}}" style="flex: 1; accent-color: #ECEDEE">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; width: 40px; text-align: right">{{monVol}}%</span>
+</label>
+</section>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Otagyň ümsümlik synagy" style="padding: 20px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Otagyň ümsümlik synagy</h2>
+<span style="font-size: 12px; line-height: 1.5; color: #8B9199">5 sekunt dymyň: fon sesi (noise floor) ölçeler.</span>
+</div>
+<sc-if value="{{testRunning}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; background: #131518; border: 1px solid rgba(255,94,77,0.35)">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 500; color: #FF8A7D">{{countdown}}</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #C9CDD2">Dymyň… ölçelýär</span>
+<div style="height: 6px; border-radius: 3px; background: #23262B; overflow: hidden"><div style="width: {{testW}}%; height: 100%; background: #FF5E4D"></div></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{testDone}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: baseline; gap: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 40px; font-weight: 500; letter-spacing: -0.02em">−58 dB</span>
+<span style="height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(61,214,140,0.1); border: 1px solid rgba(61,214,140,0.3); color: #6EE7A8; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center">Gowy</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden">
+<span style="width: 50%; background: rgba(61,214,140,0.55)"></span>
+<span style="width: 20%; background: rgba(245,192,74,0.55)"></span>
+<span style="width: 30%; background: rgba(255,94,77,0.55)"></span>
+</div>
+<div style="position: relative; height: 0">
+<span style="position: absolute; top: -18px; left: 44%; width: 3px; height: 16px; margin-left: -1px; border-radius: 1px; background: #ECEDEE; box-shadow: 0 0 0 2px #16181B"></span>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8B9199">
+<span>−80 dB</span><span style="color: #6EE7A8">Gowy &lt; −55</span><span style="color: #F5C04A">Kabul ederlik</span><span style="color: #FF8A7D">Erbet &gt; −45</span><span>−30</span>
+</div>
+</div>
+<span style="font-size: 12px; color: #8B9199">Soňky synag: şu gün 16:05 · kondisioner öçük</span>
+</div>
+</sc-if>
+<button type="button" sc-camel-on-click="{{runTest}}" disabled="{{testRunning}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9px; border: none; background: #ECEDEE; color: #0E0F11; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{testBtn}}</button>
+</section>
+
+<section aria-label="Synag ýazgysy" style="padding: 20px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Synag ýazgysy</h2>
+<span style="font-size: 12px; color: #8B9199">Bir sözlem okaň, soňra diňläp sesiň arassalygyny barlaň.</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Synag ýazgysyny başla" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid #FF5E4D; background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><span style="width: 28px; height: 28px; border-radius: 50%; background: #FF5E4D"></span></button>
+<button type="button" aria-label="Synag ýazgysyny diňle" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #33373D; background: transparent; color: #ECEDEE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
+<div aria-hidden="true" style="flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; gap: 1px">
+<sc-for list="{{testWave}}" as="b" hint-placeholder-count="60">
+<span style="flex: 1 1 0; height: {{b.h}}px; border-radius: 1px; background: #9CA1A8"></span>
+</sc-for>
+</div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF">00:05,0</span>
+</div>
+</section>
+
+<section aria-label="Awtomatik duruzmak" style="padding: 20px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Awtomatik duruzmak</h2>
+<span style="font-size: 12px; color: #8B9199">Sözlem ýazgysynda ümsümlik başlanda ýazgy özi saklanýar</span>
+</div>
+<button type="button" aria-label="Awtomatik duruzmak" aria-pressed="{{autoSw.p}}" sc-camel-on-click="{{togAuto}}" style="position: relative; width: 42px; height: 24px; flex: none; padding: 0; border-radius: 999px; border: none; background: {{autoSw.track}}; cursor: pointer">
+<span style="position: absolute; top: 3px; left: {{autoSw.x}}px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span>
+</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; opacity: {{autoOp}}">
+<span style="display: flex; justify-content: space-between"><span style="font-size: 13px">Ümsümlik çägi</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{thrTxt}} dB</span></span>
+<input type="range" min="-60" max="-20" value="{{thr}}" sc-camel-on-change="{{onThr}}" style="width: 100%; accent-color: #ECEDEE">
+</label>
+<label style="display: flex; flex-direction: column; gap: 8px; opacity: {{autoOp}}">
+<span style="display: flex; justify-content: space-between"><span style="font-size: 13px">Ümsümlikden soň duruzmak</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{holdTxt}} sek</span></span>
+<input type="range" min="5" max="30" value="{{hold}}" sc-camel-on-change="{{onHold}}" style="width: 100%; accent-color: #ECEDEE">
+</label>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1060}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0, gain: 18, rate: '44,1', bit: '16', ch: 'Mono', mon: true, monVol: 70, auto: true, thr: -42, hold: 12, test: 'done', testT: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const st = this.state;
+      const next = { t: st.t + 1 };
+      if (st.test === 'running') {
+        next.testT = st.testT + 1;
+        if (next.testT >= 50) next.test = 'done';
+      }
+      this.setState(next);
+    }, 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const st = this.state;
+    const t = st.t;
+    const comma = (n, d) => n.toFixed(d).replace('.', ',');
+    const neg = (s) => s.replace('-', '−');
+    const seg = (opts, cur, key) => opts.map((l) => ({
+      l, p: cur === l ? 'true' : 'false',
+      bg: cur === l ? '#2A2E33' : 'transparent',
+      fg: cur === l ? '#F5F6F7' : '#A3A8AF',
+      pick: () => this.setState({ [key]: l })
+    }));
+
+    const silent = st.test === 'running';
+    const rms = silent ? -58 + Math.sin(t * 0.7) : -32 + st.gain + 3 * Math.sin(t * 0.8) + 1.5 * Math.sin(t * 2.1);
+    const clip = !silent && rms > -2.5;
+    const db = Math.min(-0.2, rms);
+    const peak = silent ? -52 : Math.min(0, -32 + st.gain + 6.2);
+    let lvlC = '#7D838B';
+    if (db > -1.5) lvlC = '#FF5E4D';
+    else if (db > -6) lvlC = '#F5C04A';
+    else if (db >= -18) lvlC = '#3DD68C';
+    else if (db < -24 && !silent) lvlC = '#F5C04A';
+    let statusTxt = 'Dereje kadaly';
+    let statusC = '#6EE7A8';
+    if (silent) { statusTxt = 'Ümsümlik ölçelýär'; statusC = '#A3A8AF'; }
+    else if (peak >= -0.5) { statusTxt = 'Klipping howpy: gazanjy azaldyň'; statusC = '#FF8A7D'; }
+    else if (rms < -24) { statusTxt = 'Ses pes: gazanjy artdyryň'; statusC = '#F5C04A'; }
+
+    const testWave = [];
+    for (let i = 0; i < 60; i++) {
+      const x = Math.sin(i * 12.9898 + 1.3) * 43758.5453;
+      const r = x - Math.floor(x);
+      const edge = i < 4 || i > 55;
+      testWave.push({ h: edge ? 3 : Math.max(3, Math.round((0.4 + 0.4 * Math.sin(i * 0.3)) * (0.4 + 0.6 * r) * 38)) });
+    }
+    const sw = (v) => ({ track: v ? '#3DD68C' : '#3A3F45', x: v ? 21 : 3, p: v ? 'true' : 'false' });
+
+    return {
+      rates: seg(['22,05', '44,1', '48'], st.rate, 'rate'),
+      bits: seg(['16', '24', '32f'], st.bit, 'bit'),
+      chans: seg(['Mono', 'Stereo'], st.ch, 'ch'),
+      lvlPct: Math.max(0, (db + 60) / 60 * 100).toFixed(1),
+      lvlC,
+      lvlTxtC: lvlC === '#7D838B' ? '#ECEDEE' : lvlC,
+      pkPct: Math.min(99.4, (peak + 60) / 60 * 100).toFixed(1),
+      pkC: peak >= -0.5 ? '#FF5E4D' : '#ECEDEE',
+      rmsTxt: neg(comma(rms, 1)),
+      pkTxt: neg(comma(peak, 1)),
+      clipTxt: clip || peak >= -0.5 ? 'Bar' : '0',
+      clipC: clip || peak >= -0.5 ? '#FF8A7D' : '#ECEDEE',
+      statusTxt, statusC,
+      gain: st.gain,
+      onGain: (e) => this.setState({ gain: parseInt(e.target.value, 10) }),
+      autoGain: () => this.setState({ gain: 17 }),
+      monSw: sw(st.mon), monOp: st.mon ? 1 : 0.4,
+      togMon: () => this.setState({ mon: !st.mon }),
+      monVol: st.monVol,
+      onMonVol: (e) => this.setState({ monVol: parseInt(e.target.value, 10) }),
+      testRunning: st.test === 'running',
+      testDone: st.test === 'done',
+      countdown: String(Math.max(0, Math.ceil((50 - st.testT) / 10))),
+      testW: (st.testT / 50 * 100).toFixed(0),
+      testBtn: st.test === 'running' ? 'Ölçelýär…' : 'Synagy täzeden geçir (5 sek)',
+      runTest: () => this.setState({ test: 'running', testT: 0 }),
+      testWave,
+      autoSw: sw(st.auto), autoOp: st.auto ? 1 : 0.4,
+      togAuto: () => this.setState({ auto: !st.auto }),
+      thr: st.thr, thrTxt: neg(String(st.thr)),
+      onThr: (e) => this.setState({ thr: parseInt(e.target.value, 10) }),
+      hold: st.hold, holdTxt: comma(st.hold / 10, 1),
+      onHold: (e) => this.setState({ hold: parseInt(e.target.value, 10) })
+    };
+  }
+}
+</script>
+
+
+</body></html>

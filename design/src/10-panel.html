@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ses Ýazgy — Panel</title>
+<script src="47ffa996-678e-40c5-bd62-3c349a048f95"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0E0F11}
+a{color:#ECEDEE}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 1080px; display: flex; flex-wrap: wrap; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 1 232px; background: #121315; border-right: 1px solid #22252A">
+<dc-import name="Gapdal" aktiw="panel" hint-size="100%,960px"></dc-import>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Ustki" sahypa="Panel" jemi="{{jemi}}" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 1240px; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #8B9199">Duşenbe, 30-njy noýabr</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.02em">Şu günki ýagdaý</h2>
+</div>
+<span style="font-size: 13px; color: #8B9199">{{sonky}}</span>
+</div>
+
+<sc-if value="{{dolu}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section aria-label="Umumy ösüş" style="flex: 1 1 560px; min-width: 0; box-sizing: border-box; padding: 28px; border-radius: 18px; background: #16181B; border: 1px solid #23262B; display: flex; flex-wrap: wrap; align-items: center; gap: 32px">
+<div style="position: relative; width: 180px; height: 180px; flex: none">
+<svg role="img" aria-label="Maksadyň 48 göterimi ýygnaldy" width="180" height="180" sc-camel-view-box="0 0 180 180">
+<circle cx="90" cy="90" r="78" fill="none" stroke="#23262B" stroke-width="12"></circle>
+<circle cx="90" cy="90" r="78" fill="none" stroke="#ECEDEE" stroke-width="12" stroke-linecap="round" stroke-dasharray="235.2 490.1" transform="rotate(-90 90 90)"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span style="font-size: 40px; font-weight: 650; letter-spacing: -0.03em">48%</span>
+<span style="font-size: 12px; color: #8B9199">maksatdan</span>
+</div>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #A3A8AF">Ýygnalan ses</span>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 56px; font-weight: 650; letter-spacing: -0.035em; line-height: 1">2,4 sag</span>
+<span style="font-size: 24px; font-weight: 500; color: #7D838B">/ 5 sag</span>
+</div>
+<span style="font-size: 14px; color: #A3A8AF">Galan 2 sag 36 min · häzirki depgin bilen takmynan 9 gün</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: #23262B">
+<div style="width: 32%; background: #ECEDEE"></div>
+<div style="width: 16%; background: #7D838B"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: #A3A8AF">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #ECEDEE"></span>Sözlem ýazgysy · 1,6 sag</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 2px; background: #7D838B"></span>Uzyn okamak · 0,8 sag</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="CumleKaydy.dc.html" style="display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 10px; background: #ECEDEE; color: #0E0F11; text-decoration: none; font-size: 15px; font-weight: 600">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #E5483A"></span>Ýazga dowam et</a>
+<a href="UzynOkamak.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid #2E3238; color: #ECEDEE; text-decoration: none; font-size: 15px; font-weight: 500">Uzyn okamaga geç</a>
+</div>
+</div>
+</section>
+
+<div style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #A3A8AF">Jemi klip</span>
+<span style="font-size: 28px; font-weight: 650; letter-spacing: -0.02em">1 732</span>
+<span style="font-size: 12px; color: #8B9199">+141 şu gün</span>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A3A8AF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>Kabul edilen</span>
+<span style="font-size: 28px; font-weight: 650; letter-spacing: -0.02em">1 604</span>
+<span style="font-size: 12px; color: #6EE7A8">92,6%</span>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A3A8AF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5C04A"></span>Duýduryşly</span>
+<span style="font-size: 28px; font-weight: 650; letter-spacing: -0.02em">96</span>
+<span style="font-size: 12px; color: #F5C04A">5,5% · gözden geçir</span>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A3A8AF"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5E4D"></span>Ret edilen</span>
+<span style="font-size: 28px; font-weight: 650; letter-spacing: -0.02em">32</span>
+<span style="font-size: 12px; color: #FF7A6B">1,8%</span>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #A3A8AF">Ortaça klip uzynlygy</span>
+<span style="font-size: 28px; font-weight: 650; letter-spacing: -0.02em">5,1 sek</span>
+<span style="font-size: 12px; color: #8B9199">Mediana 4,6 sek</span>
+</div>
+<div style="box-sizing: border-box; padding: 16px 18px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #A3A8AF">Şu günki seans</span>
+<span style="font-size: 28px; font-weight: 650; letter-spacing: -0.02em">38 min</span>
+<span style="font-size: 12px; color: #8B9199">12 min ses · 141 klip</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section aria-label="Klip uzynlygynyň paýlanyşy" style="flex: 1 1 560px; min-width: 0; box-sizing: border-box; padding: 22px 24px; border-radius: 18px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Klip uzynlygynyň paýlanyşy</h3>
+<span style="font-size: 12px; color: #8B9199">Sekunt boýunça · 1 732 klip</span>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(61,214,140,0.1); border: 1px solid rgba(61,214,140,0.28); font-size: 12px; font-weight: 500; color: #6EE7A8">Amatly aralyk · 1–15 sek</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); height: 190px; border-bottom: 1px solid #2E3238">
+<sc-for list="{{hist}}" as="b" hint-placeholder-count="16">
+<div style="height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; background: {{b.band}}">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: {{b.vc}}">{{b.v}}</span>
+<div style="width: 62%; height: {{b.h}}px; border-radius: 3px 3px 0 0; background: {{b.c}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); margin-top: -8px">
+<sc-for list="{{hist}}" as="b" hint-placeholder-count="16">
+<span style="text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B9199">{{b.lab}}</span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: #A3A8AF">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>1 702 klip (98,3%) amatly aralykda</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5C04A"></span>18 gysga (&lt; 1 sek)</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5C04A"></span>12 uzyn (&gt; 15 sek)</span>
+</div>
+</section>
+
+<section aria-label="Soňky 7 günüň işjeňligi" style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; padding: 22px 24px; border-radius: 18px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Soňky 7 gün</h3>
+<span style="font-size: 12px; color: #8B9199">Ýazylan ses, minut</span>
+</div>
+<span style="font-size: 20px; font-weight: 650; letter-spacing: -0.01em">1 sag 42 min</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; height: 190px; border-bottom: 1px solid #2E3238">
+<sc-for list="{{act}}" as="a" hint-placeholder-count="7">
+<div style="height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: {{a.dc}}">{{a.m}}</span>
+<div style="width: 60%; height: {{a.h}}px; border-radius: 4px 4px 0 0; background: {{a.c}}"></div>
+</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: -8px">
+<sc-for list="{{act}}" as="a" hint-placeholder-count="7">
+<span style="text-align: center; font-size: 12px; font-weight: 500; color: {{a.dc}}">{{a.d}}</span>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #A3A8AF">Iň köp: Şenbe, 26 min · Ortaça 15 min / gün</span>
+</section>
+</div>
+
+<section aria-label="Gözden geçirilmeli kliplar" style="box-sizing: border-box; padding: 20px 24px 10px; border-radius: 18px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Gözden geçirilmeli</h3>
+<span style="height: 22px; padding: 0 8px; border-radius: 999px; background: rgba(245,192,74,0.12); color: #F5C04A; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center">96</span>
+</div>
+<a href="#" style="font-size: 13px; font-weight: 500; text-decoration: none; color: #C9CDD2">Hemmesini aç →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-top: 1px solid #202327">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8B9199; width: 56px">#1730</span>
+<span style="flex: 1 1 260px; min-width: 0; font-size: 14px; color: #D5D8DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ejem her anna güni tamdyrda çörek bişirýär, onuň ysy bütin köçä ýaýraýar.</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(245,192,74,0.1); border: 1px solid rgba(245,192,74,0.28); color: #F5C04A; font-size: 12px; font-weight: 500">Ses derejesi pes · −27 dB</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF; width: 56px; text-align: right">4,1 sek</span>
+<button type="button" aria-label="#1730 klipini diňle" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #2E3238; background: transparent; color: #ECEDEE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-top: 1px solid #202327">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8B9199; width: 56px">#1688</span>
+<span style="flex: 1 1 260px; min-width: 0; font-size: 14px; color: #D5D8DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ilkinji gezek görende ol tükeniksiz we jansyz ýaly bolup görünýär.</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(245,192,74,0.1); border: 1px solid rgba(245,192,74,0.28); color: #F5C04A; font-size: 12px; font-weight: 500">Başdaky ümsümlik gysga · 0,05 sek</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF; width: 56px; text-align: right">3,7 sek</span>
+<button type="button" aria-label="#1688 klipini diňle" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #2E3238; background: transparent; color: #ECEDEE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; border-top: 1px solid #202327">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8B9199; width: 56px">#1652</span>
+<span style="flex: 1 1 260px; min-width: 0; font-size: 14px; color: #D5D8DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Bu žurnalyň täze sanynda gadymy Merwiň taryhy barada gyzykly makala çap edildi.</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(245,192,74,0.1); border: 1px solid rgba(245,192,74,0.28); color: #F5C04A; font-size: 12px; font-weight: 500">Fon sesi ýokary · −41 dB</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF; width: 56px; text-align: right">6,2 sek</span>
+<button type="button" aria-label="#1652 klipini diňle" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #2E3238; background: transparent; color: #ECEDEE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{bos}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Başlangyç" style="box-sizing: border-box; padding: 40px; border-radius: 18px; background: #16181B; border: 1px solid #23262B; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="position: relative; width: 180px; height: 180px; flex: none">
+<svg aria-hidden="true" width="180" height="180" sc-camel-view-box="0 0 180 180"><circle cx="90" cy="90" r="78" fill="none" stroke="#23262B" stroke-width="12"></circle></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<span style="font-size: 30px; font-weight: 650; letter-spacing: -0.02em">0 / 5 sag</span>
+<span style="font-size: 12px; color: #8B9199">maksat</span>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 28px; font-weight: 650; letter-spacing: -0.02em">Entek ýazgy ýok</h3>
+<p style="margin: 0; max-width: 560px; font-size: 15px; line-height: 1.6; color: #A3A8AF">Ilkinji sözlemleri ýazanyňyzdan soň bu ýerde ösüş, klip uzynlygynyň paýlanyşy we gündelik işjeňlik görüner. Başlamak üçin üç ädim:</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #1A1C20; border: 1px solid #262A2F">
+<span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #3A3F45; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">1</span>
+<span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">PDF ýükläň</span><span style="font-size: 13px; color: #8B9199">Kitapdan sözlemler awtomatik çykarylar</span></span>
+<a href="Sozlem-PdfYok.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 9px; background: #ECEDEE; color: #0E0F11; text-decoration: none; font-size: 14px; font-weight: 600">PDF ýükle</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #1A1C20; border: 1px solid #262A2F">
+<span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #3A3F45; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">2</span>
+<span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Mikrofony barlaň</span><span style="font-size: 13px; color: #8B9199">Otagyň ümsümlik synagyny geçiriň we gazanjy sazlaň</span></span>
+<a href="Mikrofon.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid #2E3238; color: #ECEDEE; text-decoration: none; font-size: 14px; font-weight: 500">Mikrofon sazlamalary</a>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 12px; background: #1A1C20; border: 1px solid #262A2F">
+<span style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #3A3F45; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">3</span>
+<span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Ilkinji sözlemi ýazyň</span><span style="font-size: 13px; color: #8B9199">1–15 sekuntlyk kliplar iň amatly</span></span>
+<a href="CumleKaydy.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9px; border: 1px solid #2E3238; color: #ECEDEE; text-decoration: none; font-size: 14px; font-weight: 500"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5E4D"></span>Ýazga başla</a>
+</li>
+</ol>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="box-sizing: border-box; min-height: 180px; padding: 22px 24px; border-radius: 18px; border: 1px dashed #2E3238; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="font-size: 15px; font-weight: 600; color: #C9CDD2">Klip uzynlygynyň paýlanyşy</span>
+<span style="font-size: 13px; color: #8B9199">Ilkinji 20 klipden soň görüner</span>
+</div>
+<div style="box-sizing: border-box; min-height: 180px; padding: 22px 24px; border-radius: 18px; border: 1px dashed #2E3238; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="font-size: 15px; font-weight: 600; color: #C9CDD2">Soňky 7 gün</span>
+<span style="font-size: 13px; color: #8B9199">Işjeňlik entek ýok</span>
+</div>
+<div style="box-sizing: border-box; min-height: 180px; padding: 22px 24px; border-radius: 18px; border: 1px dashed #2E3238; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="font-size: 15px; font-weight: 600; color: #C9CDD2">Gözden geçirilmeli</span>
+<span style="font-size: 13px; color: #8B9199">Duýduryşly kliplar şu ýerde peýda bolar</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;bos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1080}}">
+class Component extends DCLogic {
+  renderVals() {
+    const bins = [18, 170, 268, 270, 246, 204, 160, 120, 86, 62, 44, 32, 22, 13, 5, 12];
+    const labels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15+'];
+    const hist = bins.map((v, i) => {
+      const ok = i >= 1 && i <= 14;
+      return {
+        v: v,
+        lab: labels[i],
+        h: Math.max(3, Math.round(v / 270 * 140)),
+        c: ok ? '#D5D8DC' : '#5B6169',
+        band: ok ? 'rgba(61,214,140,0.07)' : 'transparent',
+        vc: ok ? '#A3A8AF' : '#7D838B'
+      };
+    });
+    const days = [['Si', 14], ['Ça', 0], ['Pe', 19], ['An', 9], ['Şe', 26], ['Ýe', 22], ['Du', 12]];
+    const act = days.map((d, i) => ({
+      d: d[0],
+      m: String(d[1]),
+      h: d[1] ? Math.round(d[1] / 26 * 140) : 3,
+      c: i === 6 ? '#ECEDEE' : '#4E545C',
+      dc: i === 6 ? '#ECEDEE' : '#8B9199'
+    }));
+    const bos = this.props.bos === true;
+    return {
+      hist, act, bos,
+      dolu: !bos,
+      jemi: bos ? '0 min' : '2 sag 24 min',
+      sonky: bos ? 'Taslama täze döredildi' : 'Soňky ýazgy: 14 minut öň'
+    };
+  }
+}
+</script>
+
+
+</body></html>

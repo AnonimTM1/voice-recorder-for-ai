@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ses Ýazgy — Deňleşdirme</title>
+<script src="d3fe6110-b2dc-4016-bc80-1765cd5f9fca"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 1060px; display: flex; flex-wrap: wrap; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 1 232px; background: #121315; border-right: 1px solid #22252A">
+<dc-import name="Gapdal" aktiw="denles" hint-size="100%,960px"></dc-import>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Ustki" sahypa="Deňleşdirme" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; padding: 20px 28px 28px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.01em">II bap · Köpetdag</h2>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<span style="height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(61,214,140,0.1); border: 1px solid rgba(61,214,140,0.3); color: #6EE7A8; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center">214 segment tapyldy</span>
+<span style="height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(245,192,74,0.1); border: 1px solid rgba(245,192,74,0.32); color: #F5C04A; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center">9 pes ynamly</span>
+</sc-if>
+<sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
+<span style="height: 24px; padding: 0 9px; border-radius: 999px; background: #1F2226; border: 1px solid #33373D; color: #C9CDD2; font-size: 12px; font-weight: 500; display: inline-flex; align-items: center">Işlenýär · {{pctTxt}}</span>
+</sc-if>
+</div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8B9199">bap-02.wav · 21:05 · 287 sözlem</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; opacity: {{actOp}}">
+<button type="button" disabled="{{busy}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 12px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Birleşdir
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">J</kbd></button>
+<button type="button" disabled="{{busy}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 12px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Böl
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">S</kbd></button>
+<button type="button" disabled="{{busy}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 12px; border-radius: 9px; border: 1px solid rgba(255,94,77,0.4); background: transparent; color: #FF8A7D; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Poz
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; border: 1px solid rgba(255,94,77,0.4); border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #FF8A7D">Del</kbd></button>
+<button type="button" disabled="{{busy}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 9px; border: none; background: #3DD68C; color: #08180F; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Tassykla we maglumat toplumyna goş</button>
+</div>
+</div>
+
+<section aria-label="Doly ýazgy" style="padding: 12px 14px; border-radius: 12px; background: #131518; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8B9199"><span>Doly ýazgy · 00:00 – 21:05</span><span style="font-family: 'IBM Plex Mono', monospace">{{viewTxt}}</span></div>
+<div style="position: relative; height: 44px">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; gap: 1px">
+<sc-for list="{{ov}}" as="b" hint-placeholder-count="220">
+<span style="flex: 1 1 0; height: {{b.h}}px; background: {{b.c}}; border-radius: 1px"></span>
+</sc-for>
+</div>
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{lowTicks}}" as="k" hint-placeholder-count="9">
+<span style="position: absolute; bottom: -6px; left: {{k.x}}%; width: 3px; height: 6px; border-radius: 1px; background: #F5C04A"></span>
+</sc-for>
+<div style="position: absolute; top: -3px; bottom: -3px; left: 19.9%; width: 2.85%; min-width: 8px; border-radius: 4px; border: 2px solid #ECEDEE; background: rgba(236,237,238,0.08)"></div>
+</sc-if>
+<sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: -3px; bottom: -3px; left: {{pctW}}%; width: 2px; background: #ECEDEE; box-shadow: 0 0 10px rgba(236,237,238,0.6)"></div>
+</sc-if>
+</div>
+</section>
+
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Segment düzediji" style="border-radius: 14px; background: #131518; border: 1px solid #23262B; overflow: hidden">
+<div style="position: relative; height: 26px; padding: 0 0; border-bottom: 1px solid #1E2125; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8B9199">
+<sc-for list="{{ruler}}" as="r" hint-placeholder-count="7">
+<span style="position: absolute; top: 7px; left: {{r.x}}%; transform: {{r.tf}}">{{r.l}}</span>
+</sc-for>
+</div>
+<div style="display: flex; min-height: 300px">
+<sc-for list="{{segs}}" as="s" hint-placeholder-count="6">
+<div style="position: relative; flex: {{s.f}} 1 0; min-width: 0; display: flex; flex-direction: column; border-right: 2px solid {{s.bc}}; box-shadow: {{s.sh}}; background: {{s.bg}}">
+<div style="height: 160px; box-sizing: border-box; padding: 0 6px; display: flex; align-items: center; gap: 1px">
+<sc-for list="{{s.bars}}" as="b" hint-placeholder-count="30">
+<span style="flex: 1 1 0; height: {{b.h}}px; border-radius: 1px; background: {{b.c}}"></span>
+</sc-for>
+</div>
+<div style="flex: 1; box-sizing: border-box; padding: 10px 12px 12px; border-top: 1px solid #23262B; display: flex; flex-direction: column; gap: 6px; background: {{s.tbg}}">
+<div style="display: flex; justify-content: space-between; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px">
+<span style="color: #8B9199">#{{s.n}}</span><span style="color: {{s.cc}}">{{s.conf}}</span>
+</div>
+<span style="font-size: 13px; line-height: 1.45; color: {{s.tc}}">{{s.text}}</span>
+</div>
+<span aria-label="Serhedi süýşür" style="position: absolute; top: 64px; right: -8px; z-index: 2; width: 14px; height: 32px; border-radius: 4px; background: {{s.hc}}; box-shadow: 0 2px 6px rgba(0,0,0,0.5); cursor: ew-resize"></span>
+<sc-if value="{{s.drag}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; top: 30px; right: -38px; z-index: 3; height: 22px; padding: 0 8px; border-radius: 5px; background: #ECEDEE; color: #0E0F11; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">04:30,52</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<section aria-label="Saýlanan segment" style="flex: 1 1 480px; min-width: 0; box-sizing: border-box; padding: 18px 20px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Segment #45</h3>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF">04:30,52 – 04:36,52 · 6,0 sek</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 12px; color: #8B9199; width: 52px">Ynam</span>
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #23262B; overflow: hidden"><div style="width: 48%; height: 100%; background: #F5C04A"></div></div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #F5C04A">0,48</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #8B9199">Garaşylýan tekst</span>
+<input type="text" aria-label="Garaşylýan tekst" value="{{expText}}" sc-camel-on-change="{{onExp}}" style="box-sizing: border-box; height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #F5F6F7; font-family: Inter, system-ui, sans-serif; font-size: 14px; outline: none">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #8B9199">Eşidilen (ASR)</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #C9CDD2">Arçabil ýoly bu ýerleriň iň owadan <span style="color: #F5C04A; background: rgba(245,192,74,0.12); border-radius: 3px; box-shadow: 0 2px 0 #F5C04A">ýollarynyň</span> biridir.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 12px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="11" height="11" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg>Diňle
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">P</kbd></button>
+<button type="button" style="height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Eşidileni kabul et</button>
+<button type="button" style="height: 38px; padding: 0 14px; border-radius: 9px; border: none; background: #ECEDEE; color: #0E0F11; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">Segmenti tassykla</button>
+</div>
+</section>
+
+<section aria-label="Pes ynamly segmentler" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 18px 20px; border-radius: 14px; background: #16181B; border: 1px solid #23262B; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 4px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Pes ynamly segmentler</h3>
+<span style="font-size: 12px; color: #8B9199">ynam &lt; 0,70</span>
+</div>
+<sc-for list="{{lows}}" as="l" hint-placeholder-count="6">
+<button type="button" style="display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid {{l.bd}}; background: {{l.bg}}; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; text-align: left; cursor: pointer">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8B9199; width: 40px">#{{l.n}}</span>
+<span style="flex: 1; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF">{{l.t}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #F5C04A">{{l.c}}</span>
+</button>
+</sc-for>
+<span style="font-size: 12px; color: #8B9199; padding-top: 2px">+3 başga</span>
+</section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Deňleşdirme işlenýär" style="box-sizing: border-box; padding: 32px; border-radius: 16px; background: #16181B; border: 1px solid #23262B; display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: #A3A8AF">Awtomatik deňleşdirme</span>
+<h3 style="margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -0.02em">Sözlem serhetleri gözlenýär…</h3>
+</div>
+<div style="display: flex; align-items: baseline; gap: 12px">
+<span style="font-size: 56px; font-weight: 650; letter-spacing: -0.035em; line-height: 1">{{pctTxt}}</span>
+<span style="font-size: 14px; color: #A3A8AF">{{etaTxt}}</span>
+</div>
+<div role="progressbar" aria-valuenow="{{pctRound}}" aria-valuemin="0" aria-valuemax="100" style="height: 10px; border-radius: 5px; background: #23262B; overflow: hidden">
+<div style="width: {{pctW}}%; height: 100%; border-radius: 5px; background: #ECEDEE; transition: width 0.3s linear"></div>
+</div>
+<span style="font-size: 13px; line-height: 1.55; color: #8B9199">Gutarandan soň size habar beriler. Bu aralykda başga bap ýazyp bilersiňiz: deňleşdirme arka fonda dowam eder.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="UzynOkamak.dc.html" style="display: inline-flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 9px; background: #ECEDEE; color: #0E0F11; text-decoration: none; font-size: 14px; font-weight: 600">Arka fonda dowam et</a>
+<button type="button" style="height: 42px; padding: 0 16px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">Ýatyr</button>
+</div>
+</div>
+<ol style="flex: 1 1 340px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; background: {{s.bg}}">
+<span style="width: 24px; height: 24px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{s.ib}}; border: 1.5px solid {{s.ibd}}">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="#08180F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{s.now}}" hint-placeholder-val="{{ false }}"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ECEDEE; opacity: {{blink}}"></span></sc-if>
+</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 500; color: {{s.fg}}">{{s.l}}</span>
+<span style="font-size: 12px; color: #8B9199">{{s.d}}</span>
+</span>
+</li>
+</sc-for>
+</ol>
+</section>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;durum&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;taýýar&quot;,&quot;işlenýär&quot;],&quot;default&quot;:&quot;taýýar&quot;},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1060}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0, expText: 'Arçabil ýoly bu ýerleriň iň owadan ugurlarynyň biridir.' };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if ((this.props.durum ?? 'taýýar') === 'işlenýär') this.setState({ t: this.state.t + 1 });
+    }, 150);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const st = this.state;
+    const busy = (this.props.durum ?? 'taýýar') === 'işlenýär';
+    const rnd = (i) => { const x = Math.sin(i * 12.9898 + 9.17) * 43758.5453; return x - Math.floor(x); };
+
+    const pct = busy ? Math.min(96, 64 + (st.t % 400) * 0.08) : 100;
+    const left = Math.max(5, Math.round(80 * (100 - pct) / 36));
+
+    const ov = [];
+    for (let i = 0; i < 220; i++) {
+      const p = i / 220 * 100;
+      const pause = Math.sin(i * 0.9) > 0.92;
+      const a = pause ? 0.08 : (0.5 + 0.3 * Math.sin(i * 0.11)) * (0.4 + 0.6 * rnd(i));
+      let c = '#7D838B';
+      if (busy) c = p < pct ? '#8B9199' : '#33373D';
+      else if (p >= 19.9 && p <= 22.75) c = '#ECEDEE';
+      ov.push({ h: Math.max(2, Math.round(a * 40)), c });
+    }
+    const lowTicks = [20.3, 20.8, 41.9, 55.1, 61.8, 72.3, 80.6, 88.2, 94.0].map((x) => ({ x }));
+
+    const ruler = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const s = 12 + i * 6;
+      return { x: (i / 6 * 100).toFixed(2), l: '04:' + String(s).padStart(2, '0'), tf: i === 0 ? 'translateX(6px)' : i === 6 ? 'translateX(calc(-100% - 6px))' : 'translateX(-50%)' };
+    });
+
+    const defs = [
+      { n: 41, d: 5.2, c: 0.97, text: 'Köpetdag Türkmenistanyň günorta serhedi boýunça uzalyp gidýär.' },
+      { n: 42, d: 6.8, c: 0.94, text: 'Onuň iň belent depesi deňiz derejesinden üç müň metrden hem ýokary galýar.' },
+      { n: 43, d: 4.1, c: 0.62, text: 'Dag eteklerinde gadymy obalar ýerleşýär.' },
+      { n: 44, d: 7.4, c: 0.91, text: 'Ýazyna jülgeler gyzyl lälelerden doly bolýar we syýahatçylar bu gözelligi görmäge gelýärler.', drag: true },
+      { n: 45, d: 6.0, c: 0.48, text: st.expText, sel: true },
+      { n: 46, d: 6.5, c: 0.95, text: 'Agşamlaryna dagdan sowuk şemal öwüsýär we howa birden salkynlaýar.' }
+    ];
+    let seed = 0;
+    const segs = defs.map((s, si) => {
+      const low = s.c < 0.7;
+      const nb = Math.round(s.d * 6);
+      const bars = [];
+      for (let i = 0; i < nb; i++) {
+        seed++;
+        const edge = i < 2 || i > nb - 3;
+        const a = edge ? 0.06 + rnd(seed) * 0.06 : (0.45 + 0.35 * Math.sin(seed * 0.3)) * (0.45 + 0.55 * rnd(seed + 77));
+        bars.push({ h: Math.max(2, Math.round(a * 130)), c: s.sel ? '#ECEDEE' : low ? '#D9B45A' : '#9CA1A8' });
+      }
+      return {
+        n: s.n, f: s.d, text: s.text, bars,
+        conf: s.c.toFixed(2).replace('.', ','),
+        cc: low ? '#F5C04A' : '#6EE7A8',
+        tc: low ? '#F5E2B0' : '#D5D8DC',
+        tbg: low ? 'rgba(245,192,74,0.08)' : 'transparent',
+        bg: s.sel ? '#191B1F' : 'transparent',
+        sh: s.sel ? 'inset 0 0 0 2px #F5C04A' : 'none',
+        bc: s.drag ? '#ECEDEE' : si === defs.length - 1 ? 'transparent' : '#4A4F56',
+        hc: s.drag ? '#ECEDEE' : si === defs.length - 1 ? 'transparent' : '#7D838B',
+        drag: !!s.drag
+      };
+    });
+
+    const lows = [
+      { n: 43, t: '04:24,0 · 4,1 sek', c: '0,62' },
+      { n: 45, t: '04:30,5 · 6,0 sek', c: '0,48', sel: true },
+      { n: 89, t: '08:51,2 · 5,5 sek', c: '0,55' },
+      { n: 116, t: '11:37,8 · 3,2 sek', c: '0,59' },
+      { n: 131, t: '13:02,4 · 7,9 sek', c: '0,41' },
+      { n: 157, t: '15:20,1 · 4,7 sek', c: '0,66' }
+    ].map((l) => Object.assign({}, l, { bg: l.sel ? '#23262B' : 'transparent', bd: l.sel ? '#3A3F45' : 'transparent' }));
+
+    const stepDefs = [
+      { l: 'Ses ýüklendi we normalizasiýa edildi', d: 'bap-02.wav · 21:05', s: 'done' },
+      { l: 'Tekst sözlemlere bölündi', d: '287 sözlem · 2 986 söz', s: 'done' },
+      { l: 'Mejbury deňleşdirme (forced alignment)', d: Math.round(287 * pct / 100) + ' / 287 sözlem', s: 'now' },
+      { l: 'Ynam bahalaryny hasaplamak', d: 'ASR bilen deňeşdirme', s: 'todo' },
+      { l: 'Segmentleri kesmek we barlamak', d: '1–15 sek çäklerinde', s: 'todo' }
+    ];
+    const steps = stepDefs.map((s) => ({
+      l: s.l, d: s.d,
+      done: s.s === 'done', now: s.s === 'now',
+      bg: s.s === 'now' ? '#1F2226' : 'transparent',
+      ib: s.s === 'done' ? '#3DD68C' : 'transparent',
+      ibd: s.s === 'done' ? '#3DD68C' : s.s === 'now' ? '#ECEDEE' : '#4A4F56',
+      fg: s.s === 'todo' ? '#A3A8AF' : '#ECEDEE'
+    }));
+
+    return {
+      busy, ready: !busy,
+      actOp: busy ? 0.4 : 1,
+      ov, lowTicks, ruler, segs, lows, steps,
+      viewTxt: busy ? 'işlenýär' : 'Görünýän: 04:12 – 04:48',
+      pctW: pct.toFixed(1),
+      pctRound: Math.round(pct),
+      pctTxt: Math.round(pct) + '%',
+      etaTxt: 'takmynan ' + Math.floor(left / 60) + ' min ' + String(left % 60).padStart(2, '0') + ' sek galdy',
+      blink: Math.floor(st.t / 4) % 2 === 0 ? 1 : 0.3,
+      expText: st.expText,
+      onExp: (e) => this.setState({ expText: e.target.value })
+    };
+  }
+}
+</script>
+
+
+</body></html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ses Ýazgy — Maglumat toplumy</title>
+<script src="c7abbec1-243a-4529-ab65-59dde1e28f59"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 1060px; display: flex; flex-wrap: wrap; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 1 232px; background: #121315; border-right: 1px solid #22252A">
+<dc-import name="Gapdal" aktiw="toplum" hint-size="100%,960px"></dc-import>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Ustki" sahypa="Maglumat toplumy" jemi="{{jemi}}" hint-size="100%,64px"></dc-import>
+
+<div style="position: relative; box-sizing: border-box; padding: 18px 28px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #1E2125">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; min-width: 0">
+<span style="display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; border-radius: 8px; background: #16181B; border: 1px solid #2A2E33; min-width: 0">
+<svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#A3A8AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{pathC}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{path}}</span>
+</span>
+<sc-if value="{{dolu}}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(61,214,140,0.1); border: 1px solid rgba(61,214,140,0.28); color: #6EE7A8; font-size: 12px; font-weight: 600">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #3DD68C; box-shadow: 0 0 0 {{pulse}}px rgba(61,214,140,0.25)"></span>Janly yzarlanýar</span>
+<span style="font-size: 12px; color: #A3A8AF">Täze faýl goşuldy: <span style="font-family: 'IBM Plex Mono', monospace; color: #ECEDEE">tk_001732.wav</span> · 14 sek öň</span>
+</sc-if>
+<sc-if value="{{bos}}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-radius: 999px; background: #1A1C20; border: 1px solid #2A2E33; color: #A3A8AF; font-size: 12px; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5B6169"></span>Yzarlanmaýar</span>
+</sc-if>
+</div>
+<button type="button" aria-expanded="{{expAria}}" sc-camel-on-click="{{togExport}}" disabled="{{bos}}" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 9px; border: none; background: {{expBg}}; color: {{expFg}}; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"></path><path d="M4 20h16"></path></svg>Eksport
+<svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<sc-if value="{{expOpen}}" hint-placeholder-val="{{ true }}">
+<div role="menu" aria-label="Eksport formatlary" style="position: absolute; z-index: 5; top: 62px; right: 28px; width: 330px; padding: 6px; border-radius: 12px; background: #1A1C20; border: 1px solid #2E3238; box-shadow: 0 18px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column">
+<button type="button" role="menuitem" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; border: none; background: #23262B; color: #ECEDEE; text-align: left; font-family: Inter, system-ui, sans-serif; cursor: pointer">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 8px; background: #2E3238; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600">TTS</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Piper formaty</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #A3A8AF">wavs/ + metadata.csv · 22,05 kHz</span></span>
+</button>
+<button type="button" role="menuitem" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; border: none; background: transparent; color: #ECEDEE; text-align: left; font-family: Inter, system-ui, sans-serif; cursor: pointer">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 8px; background: #2E3238; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600">STT</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">STT formaty (wav2vec2)</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #A3A8AF">16 kHz · train / test · transcript.tsv</span></span>
+</button>
+<div style="height: 1px; margin: 4px 8px; background: #2A2E33"></div>
+<button type="button" role="menuitem" style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 8px; border: none; background: transparent; color: #ECEDEE; text-align: left; font-family: Inter, system-ui, sans-serif; cursor: pointer">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 8px; background: #2E3238; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#ECEDEE" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Statistika hasabaty</span><span style="font-size: 12px; color: #A3A8AF">Uzynlyk, dereje we ýagdaý boýunça CSV</span></span>
+</button>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{dolu}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-width: 0">
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<label style="flex: 1 1 220px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 9px; background: #16181B; border: 1px solid #2A2E33">
+<svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8B9199" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="search" aria-label="Gözleg" placeholder="Tekst ýa-da faýl ady boýunça gözle" style="flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px">
+</label>
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2A2E33; background: #16181B; color: #C9CDD2; font-family: Inter, system-ui, sans-serif; font-size: 13px; cursor: pointer"><span style="color: #8B9199">Uzynlyk</span>1–15 sek<svg aria-hidden="true" width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2A2E33; background: #16181B; color: #C9CDD2; font-family: Inter, system-ui, sans-serif; font-size: 13px; cursor: pointer"><span style="color: #8B9199">Tertip</span>Täzeler öňde<svg aria-hidden="true" width="13" height="13" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div aria-label="Ýagdaý boýunça süzgüç" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{c.p}}" sc-camel-on-click="{{c.pick}}" style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: {{c.dot}}"></span>{{c.l}}<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B9199">{{c.n}}</span></button>
+</sc-for>
+</div>
+
+<sc-if value="{{anyChecked}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 10px 8px 14px; border-radius: 10px; background: #1C1F23; border: 1px solid #2E3238">
+<span style="font-size: 13px; font-weight: 600; margin-right: 6px">{{checkedTxt}}</span>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; cursor: pointer">Ýagdaýy üýtget<svg aria-hidden="true" width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" style="height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; cursor: pointer">Täzeden normalizasiýa et</button>
+<button type="button" style="height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid rgba(255,94,77,0.4); background: transparent; color: #FF8A7D; font-family: Inter, system-ui, sans-serif; font-size: 13px; cursor: pointer">Poz</button>
+<span style="flex: 1"></span>
+<button type="button" sc-camel-on-click="{{clearChecked}}" style="height: 32px; padding: 0 10px; border-radius: 7px; border: none; background: transparent; color: #A3A8AF; font-family: Inter, system-ui, sans-serif; font-size: 13px; cursor: pointer">Saýlawy aýyr</button>
+</div>
+</sc-if>
+
+<div style="border-radius: 12px; border: 1px solid #23262B; background: #131518; overflow-x: auto">
+<div role="table" aria-label="Kliplar" style="min-width: 760px">
+<div role="row" style="display: grid; grid-template-columns: 24px 30px 64px 104px minmax(180px, 1fr) 48px 52px 100px 64px; gap: 8px; align-items: center; height: 38px; padding: 0 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #8B9199">
+<span></span><span></span><span role="columnheader">Tolkun</span><span role="columnheader">Faýl</span><span role="columnheader">Tekst</span><span role="columnheader" style="text-align: right">Sek</span><span role="columnheader" style="text-align: right">dB</span><span role="columnheader">Ýagdaý</span><span role="columnheader" style="text-align: right">Iş</span>
+</div>
+<sc-for list="{{rowsV}}" as="r" hint-placeholder-count="9">
+<div role="row" style="display: grid; grid-template-columns: 24px 30px 64px 104px minmax(180px, 1fr) 48px 52px 100px 64px; gap: 8px; align-items: center; min-height: 52px; padding: 0 12px; border-top: 1px solid #1E2125; background: {{r.bg}}; box-shadow: inset 2px 0 0 {{r.edge}}">
+<input type="checkbox" aria-label="{{r.file}} saýla" checked="{{r.checked}}" sc-camel-on-change="{{r.toggle}}" style="width: 16px; height: 16px; margin: 0; accent-color: #ECEDEE">
+<button type="button" aria-label="{{r.file}} diňle" style="width: 28px; height: 28px; border-radius: 50%; border: 1px solid #33373D; background: transparent; color: #ECEDEE; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="10" height="10" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 1px; height: 26px">
+<sc-for list="{{r.wave}}" as="w" hint-placeholder-count="20">
+<span style="flex: 1 1 0; height: {{w.h}}px; border-radius: 1px; background: {{w.c}}"></span>
+</sc-for>
+</div>
+<button type="button" sc-camel-on-click="{{r.pick}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; border: none; background: transparent; color: #C9CDD2; font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: left; cursor: pointer">{{r.file}}
+<sc-if value="{{r.isNew}}" hint-placeholder-val="{{ false }}"><span style="font-family: Inter, system-ui, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: #6EE7A8">TÄZE</span></sc-if>
+</button>
+<sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}">
+<input type="text" aria-label="Tekst" value="{{editText}}" sc-camel-on-change="{{onEdit}}" style="box-sizing: border-box; width: 100%; height: 34px; padding: 0 10px; border-radius: 7px; border: 1px solid #5B6169; background: #0E0F11; color: #F5F6F7; font-family: Inter, system-ui, sans-serif; font-size: 13px; outline: none">
+</sc-if>
+<sc-if value="{{r.notEditing}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; color: #D5D8DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.text}}</span>
+</sc-if>
+<span style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C9CDD2">{{r.dur}}</span>
+<span style="text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: {{r.dbC}}">{{r.db}}</span>
+<span style="justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; background: {{r.sBg}}; border: 1px solid {{r.sBd}}; color: {{r.sFg}}; font-size: 12px; font-weight: 500"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{r.sFg}}"></span>{{r.sL}}</span>
+<span style="display: flex; justify-content: flex-end; gap: 4px">
+<button type="button" aria-label="{{r.file}} täzeden ýaz" style="width: 28px; height: 28px; border-radius: 7px; border: none; background: transparent; color: #A3A8AF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+<button type="button" aria-label="{{r.file}} poz" style="width: 28px; height: 28px; border-radius: 7px; border: none; background: transparent; color: #A3A8AF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #8B9199">
+<span>{{showTxt}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace">1 / 193 sahypa</span>
+</div>
+</main>
+
+<aside aria-label="Klip jikme-jigi" style="flex: 1 1 340px; box-sizing: border-box; padding: 18px 22px 24px; border-left: 1px solid #22252A; background: #101113; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600">{{sel.file}}</span>
+<span style="font-size: 12px; color: #8B9199">{{sel.dur}} sek · 44,1 kHz · 16 bit · mono</span>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; background: {{sel.sBg}}; border: 1px solid {{sel.sBd}}; color: {{sel.sFg}}; font-size: 12px; font-weight: 500">{{sel.sL}}</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; height: 120px; border-radius: 10px; background: #131518; border: 1px solid #23262B; overflow: hidden">
+<div style="position: absolute; inset: 0 8px; display: flex; align-items: center; gap: 1px">
+<sc-for list="{{bigWave}}" as="b" hint-placeholder-count="90">
+<span style="flex: 1 1 0; height: {{b.h}}px; border-radius: 1px; background: {{b.c}}"></span>
+</sc-for>
+</div>
+<div style="position: absolute; top: 0; bottom: 0; left: 0; width: 6%; background: rgba(14,15,17,0.72)"></div>
+<div style="position: absolute; top: 0; bottom: 0; right: 0; width: 8%; background: rgba(14,15,17,0.72)"></div>
+<div aria-label="Başlangyç kesgiji" style="position: absolute; top: 0; bottom: 0; left: 6%; width: 3px; background: #ECEDEE; cursor: ew-resize">
+<span style="position: absolute; top: 50%; left: -5px; width: 13px; height: 28px; margin-top: -14px; border-radius: 4px; background: #ECEDEE; box-shadow: 0 2px 6px rgba(0,0,0,0.5)"></span>
+</div>
+<div aria-label="Soňky kesgiji" style="position: absolute; top: 0; bottom: 0; right: 8%; width: 3px; background: #ECEDEE; cursor: ew-resize">
+<span style="position: absolute; top: 50%; left: -5px; width: 13px; height: 28px; margin-top: -14px; border-radius: 4px; background: #ECEDEE; box-shadow: 0 2px 6px rgba(0,0,0,0.5)"></span>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #A3A8AF">
+<span>Başy kesilýär: 0,28 sek</span><span>Soňy: 0,40 sek</span>
+</div>
+</div>
+
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="12" height="12" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg>Diňle
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">P</kbd></button>
+<button type="button" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Täzeden ýaz
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">R</kbd></button>
+</div>
+
+<label style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: #8B9199">Tekst</span>
+<textarea rows="3" value="{{sel.text}}" sc-camel-on-change="{{noop}}" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #F5F6F7; font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.5; resize: vertical; outline: none"></textarea>
+</label>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; color: #8B9199">Hil görkezijileri</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border-radius: 10px; overflow: hidden; background: #23262B; border: 1px solid #23262B">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="8">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: #16181B">
+<span style="font-size: 11px; color: #8B9199">{{m.l}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 500; color: {{m.c}}">{{m.v}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="margin-top: auto; display: flex; gap: 8px">
+<button type="button" style="flex: 1; height: 42px; border-radius: 9px; border: none; background: #ECEDEE; color: #0E0F11; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Ýatda sakla</button>
+<button type="button" aria-label="Klipi poz" style="width: 42px; height: 42px; border-radius: 9px; border: 1px solid rgba(255,94,77,0.4); background: transparent; color: #FF8A7D; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{bos}}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; box-sizing: border-box; padding: 40px 28px; display: flex; align-items: center; justify-content: center">
+<div style="box-sizing: border-box; width: 100%; max-width: 760px; padding: 48px; border-radius: 20px; background: #16181B; border: 1px solid #23262B; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px">
+<span style="width: 60px; height: 60px; border-radius: 16px; background: #1F2226; border: 1px solid #2E3238; display: inline-flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#ECEDEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 10v6M9 13h6"></path></svg>
+</span>
+<h2 style="margin: 0; font-size: 26px; font-weight: 650; letter-spacing: -0.02em">Papka birikdirilmedik</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #A3A8AF">Ýazgylaryňyz saklanýan papkany saýlaň. Ses Ýazgy ony janly yzarlar we täze faýllary tablisa awtomatik goşar.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 10px; border: none; background: #ECEDEE; color: #0E0F11; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Papka saýla</button>
+<button type="button" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">Täze taslama döret</button>
+</div>
+</div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; color: #8B9199">Garaşylýan gurluş</span>
+<pre style="margin: 0; padding: 16px 18px; border-radius: 12px; background: #0F1012; border: 1px solid #23262B; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.7; color: #C9CDD2; white-space: pre">türkmen-ses-v1/
+├─ wavs/
+│  ├─ tk_000001.wav
+│  ├─ tk_000002.wav
+│  └─ …
+└─ metadata.csv</pre>
+<span style="font-size: 12px; line-height: 1.5; color: #8B9199">metadata.csv bolmasa, ilkinji ýazgy bilen awtomatik dörediler.</span>
+</div>
+</div>
+</main>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;bos&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1060}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 1731,
+      checked: { 1730: true, 1726: true },
+      filter: 'all',
+      exportOpen: true,
+      editText: 'Gyşda dag ýollary gar bilen örtülýär we ulaglar haýal hereket edýär.',
+      t: 0
+    };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 120);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const st = this.state;
+    const bos = this.props.bos === true;
+    const rows = [
+      { id: 1732, text: 'Daň atanda çopan sürüsini Köpetdagyň eteklerine sürdi, ýöne howa garaşylandan has sowuk we şemally boldy.', dur: '6,1', db: -19, st: 'ok', isNew: true },
+      { id: 1731, text: 'Mekdebiň öňündäki baglar güýzüň gelmegi bilen sary we gyzyl öwüşginlere büründi.', dur: '5,8', db: -18, st: 'ok' },
+      { id: 1730, text: 'Ejem her anna güni tamdyrda çörek bişirýär, onuň ysy bütin köçä ýaýraýar.', dur: '4,1', db: -27, st: 'warn' },
+      { id: 1729, text: st.editText, dur: '7,3', db: -17, st: 'ok', editing: true },
+      { id: 1728, text: 'Bu žurnalyň täze sanynda gadymy Merwiň taryhy barada gyzykly makala çap edildi.', dur: '6,2', db: -16, st: 'ok' },
+      { id: 1727, text: 'Çagalar howluda top oýnap, gün ýaşýança öýe girmediler.', dur: '3,9', db: -21, st: 'ok' },
+      { id: 1726, text: 'Ýaşulular çaýhanada oturyp, köne wakalary ýatlaýardylar.', dur: '4,4', db: -5, st: 'bad' },
+      { id: 1725, text: 'Bazarda gawun, garpyz we üzüm bol bolupdyr.', dur: '3,2', db: -20, st: 'ok' },
+      { id: 1724, text: 'Kitaphananyň täze binasy şäheriň merkezinde ýerleşýär.', dur: '4,0', db: -18, st: 'ok' }
+    ];
+    const S = {
+      ok: { l: 'OK', bg: 'rgba(61,214,140,0.1)', bd: 'rgba(61,214,140,0.3)', fg: '#6EE7A8' },
+      warn: { l: 'Duýduryş', bg: 'rgba(245,192,74,0.1)', bd: 'rgba(245,192,74,0.32)', fg: '#F5C04A' },
+      bad: { l: 'Ret edildi', bg: 'rgba(255,94,77,0.12)', bd: 'rgba(255,94,77,0.4)', fg: '#FF8A7D' },
+      none: { l: 'Tekstsiz', bg: '#1F2226', bd: '#33373D', fg: '#C9CDD2' }
+    };
+    const rnd = (i) => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+    const fmtDb = (d) => '−' + Math.abs(d);
+    const mk = (r) => {
+      const s = S[r.st];
+      const on = st.sel === r.id;
+      const wave = [];
+      for (let i = 0; i < 20; i++) {
+        const edge = i < 2 || i > 17;
+        let a = edge ? 0.1 : 0.35 + 0.65 * rnd(r.id * 31 + i);
+        if (r.st === 'warn') a *= 0.5;
+        const clipBar = r.st === 'bad' && (i === 7 || i === 12);
+        wave.push({ h: clipBar ? 26 : Math.max(2, Math.round(a * 22)), c: clipBar ? '#FF5E4D' : on ? '#ECEDEE' : '#7D838B' });
+      }
+      return Object.assign({}, r, {
+        file: 'tk_00' + r.id + '.wav',
+        db: fmtDb(r.db),
+        dbC: r.db > -6 ? '#FF8A7D' : r.db < -24 ? '#F5C04A' : '#A3A8AF',
+        sL: s.l, sBg: s.bg, sBd: s.bd, sFg: s.fg,
+        checked: !!st.checked[r.id],
+        bg: on ? '#1B1E22' : r.isNew ? 'rgba(61,214,140,0.05)' : 'transparent',
+        edge: on ? '#ECEDEE' : 'transparent',
+        isNew: !!r.isNew,
+        editing: !!r.editing,
+        notEditing: !r.editing,
+        wave,
+        pick: () => this.setState({ sel: r.id }),
+        toggle: () => {
+          const c = Object.assign({}, st.checked);
+          if (c[r.id]) delete c[r.id]; else c[r.id] = true;
+          this.setState({ checked: c });
+        }
+      });
+    };
+    const shown = rows.filter((r) => st.filter === 'all' || r.st === st.filter);
+    const rowsV = shown.map(mk);
+    const selRow = mk(rows.find((r) => r.id === st.sel) || rows[1]);
+
+    const chipDefs = [
+      { k: 'all', l: 'Hemmesi', n: '1 732', dot: '#C9CDD2' },
+      { k: 'ok', l: 'OK', n: '1 604', dot: '#3DD68C' },
+      { k: 'warn', l: 'Duýduryş', n: '96', dot: '#F5C04A' },
+      { k: 'bad', l: 'Ret edildi', n: '32', dot: '#FF5E4D' },
+      { k: 'none', l: 'Tekstsiz', n: '0', dot: '#7D838B' }
+    ];
+    const chips = chipDefs.map((c) => {
+      const on = st.filter === c.k;
+      return Object.assign({}, c, {
+        p: on ? 'true' : 'false',
+        bg: on ? '#2A2E33' : 'transparent',
+        bd: on ? '#3A3F45' : '#2A2E33',
+        fg: on ? '#F5F6F7' : '#C9CDD2',
+        pick: () => this.setState({ filter: c.k })
+      });
+    });
+
+    const big = [];
+    for (let i = 0; i < 90; i++) {
+      const edge = i < 6 || i > 82;
+      const a = edge ? 0.05 + rnd(i) * 0.05 : (0.4 + 0.4 * Math.sin(i * 0.2)) * (0.45 + 0.55 * rnd(i + 300));
+      big.push({ h: Math.max(2, Math.round(a * 100)), c: edge ? '#4A4F56' : '#C9CDD2' });
+    }
+
+    const selDb = rows.find((r) => r.id === st.sel) || rows[1];
+    const words = selRow.text.trim().split(/\s+/).length;
+    const metrics = [
+      { l: 'Uzynlyk', v: selRow.dur + ' sek', c: '#ECEDEE' },
+      { l: 'Ortaça dereje', v: fmtDb(selDb.db) + ' dB', c: selDb.db < -24 ? '#F5C04A' : selDb.db > -6 ? '#FF8A7D' : '#ECEDEE' },
+      { l: 'Iň ýokary', v: selDb.st === 'bad' ? '0,0 dBFS' : '−6,9 dB', c: selDb.st === 'bad' ? '#FF8A7D' : '#ECEDEE' },
+      { l: 'Fon sesi', v: '−58 dB', c: '#6EE7A8' },
+      { l: 'SNR', v: '39 dB', c: '#ECEDEE' },
+      { l: 'Klipping', v: selDb.st === 'bad' ? '2 nokat' : '0', c: selDb.st === 'bad' ? '#FF8A7D' : '#ECEDEE' },
+      { l: 'Sözler', v: String(words), c: '#ECEDEE' },
+      { l: 'Gürleýiş tizligi', v: (words / parseFloat(selRow.dur.replace(',', '.'))).toFixed(1).replace('.', ',') + ' söz/sek', c: '#ECEDEE' }
+    ];
+
+    const nChecked = Object.keys(st.checked).length;
+    return {
+      bos, dolu: !bos,
+      jemi: bos ? '0 min' : '2 sag 24 min',
+      path: bos ? 'Papka saýlanmady' : '~/ses-yazgy/türkmen-ses-v1/wavs',
+      pathC: bos ? '#8B9199' : '#D5D8DC',
+      pulse: Math.round(2 + 3 * Math.abs(Math.sin(st.t * 0.15))),
+      expOpen: !bos && st.exportOpen,
+      expAria: st.exportOpen ? 'true' : 'false',
+      expBg: bos ? '#23262B' : '#ECEDEE',
+      expFg: bos ? '#7D838B' : '#0E0F11',
+      togExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      chips, rowsV,
+      sel: selRow,
+      bigWave: big,
+      metrics,
+      anyChecked: nChecked > 0,
+      checkedTxt: nChecked + ' saýlandy',
+      clearChecked: () => this.setState({ checked: {} }),
+      editText: st.editText,
+      onEdit: (e) => this.setState({ editText: e.target.value }),
+      noop: () => {},
+      showTxt: shown.length + ' klip görkezilýär · jemi 2 sag 24 min'
+    };
+  }
+}
+</script>
+
+
+</body></html>

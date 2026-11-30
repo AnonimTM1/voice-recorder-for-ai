@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ýokarky zolak</title>
+<script src="c0805a23-70ca-4de9-b074-d27192f6e1db"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header style="box-sizing: border-box; width: 100%; min-height: 64px; padding: 12px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid #22252A; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px; min-width: 0">
+<h1 style="margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">{{sahypa}}</h1>
+<span aria-hidden="true" style="width: 1px; height: 20px; background: #2A2E33"></span>
+<button type="button" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2A2E33; background: #16181B; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">
+<span style="color: #8B9199">Taslama</span><span>türkmen-ses-v1</span>
+<svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8B9199" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<sc-if value="{{micOn}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 999px; background: #13201A; border: 1px solid #1F3A2B">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #3DD68C"></span>
+<span style="font-size: 13px; font-weight: 500">DJI Mic Mini 2</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B9199">44,1 kHz</span>
+<div aria-label="Giriş derejesi" style="display: flex; align-items: flex-end; gap: 2px; height: 16px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<span style="width: 3px; height: {{b.h}}px; border-radius: 1px; background: {{b.c}}"></span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{micOff}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,94,77,0.12); border: 1px solid rgba(255,94,77,0.4)">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5E4D"></span>
+<span style="font-size: 13px; font-weight: 600; color: #FF8A7D">Mikrofon birikdirilmedik</span>
+<div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 16px">
+<span style="width: 3px; height: 2px; background: #4A4F56"></span><span style="width: 3px; height: 2px; background: #4A4F56"></span><span style="width: 3px; height: 2px; background: #4A4F56"></span><span style="width: 3px; height: 2px; background: #4A4F56"></span><span style="width: 3px; height: 2px; background: #4A4F56"></span><span style="width: 3px; height: 2px; background: #4A4F56"></span>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 1px; padding: 0 4px 0 8px">
+<span style="font-size: 11px; color: #8B9199">Jemi ýazgy</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500">{{jemi}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px; padding-left: 12px; border-left: 1px solid #2A2E33">
+<span style="font-size: 11px; color: #8B9199">Seans</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 500">{{seans}}</span>
+</div>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;sahypa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Panel&quot;},&quot;jemi&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2 sag 24 min&quot;},&quot;seans&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;38:12&quot;},&quot;mikrofon&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;$preview&quot;:{&quot;width&quot;:1208,&quot;height&quot;:64}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 160);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const t = this.state.t;
+    const on = this.props.mikrofon !== false;
+    const bars = [0, 1, 2, 3, 4, 5].map((i) => {
+      const v = Math.abs(Math.sin(t * 0.55 + i * 0.9)) * (0.55 + 0.45 * Math.abs(Math.sin(t * 0.21)));
+      const h = Math.max(2, Math.round(3 + v * 13));
+      return { h, c: h > 13 ? '#F5C04A' : '#3DD68C' };
+    });
+    return {
+      sahypa: this.props.sahypa ?? 'Panel',
+      jemi: this.props.jemi ?? '2 sag 24 min',
+      seans: this.props.seans ?? '38:12',
+      micOn: on,
+      micOff: !on,
+      bars
+    };
+  }
+}
+</script>
+
+
+</body></html>

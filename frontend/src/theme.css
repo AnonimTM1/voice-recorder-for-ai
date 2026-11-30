@@ -1,0 +1,70 @@
+/* Ses Ýazgy — tasarım token'lary (design/ klasöründen çıkarıldy). Başga ýerde reňk/ölçeg koduny gaýtalamaň. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+:root {
+  /* reňkler */
+  --bg: #0e0f11;
+  --nav: #121315;
+  --rail: #101113;
+  --surface: #16181b;      /* Üst gat */
+  --surface-2: #131518;    /* çukur / input */
+  --surface-3: #1a1c20;
+  --surface-4: #1f2226;
+  --surface-5: #202327;    /* meter track */
+  --surface-sel: #202328;
+  --border: #23262b;       /* Serhet */
+  --border-nav: #22252a;
+  --border-soft: #1e2125;
+  --border-2: #2a2e33;
+  --border-3: #2e3238;
+  --border-4: #33373d;
+  --border-5: #3a3f45;
+  --text: #eceded;
+  --text-hi: #f5f6f7;
+  --text-2: #d5d8dc;
+  --text-3: #c9cdd2;
+  --text-4: #a3a8af;
+  --muted: #8b9199;
+  --muted-2: #7d838b;
+  --muted-3: #5b6169;
+  --muted-4: #4a4f56;
+  --rec: #ff5e4d;          /* Ýazgy / ýalňyş */
+  --rec-dot: #e5483a;
+  --rec-soft: #ff8a7d;
+  --rec-soft-2: #ff7a6b;
+  --good: #3dd68c;
+  --good-soft: #6ee7a8;
+  --warn: #f5c04a;
+  --warn-text: #f5e2b0;
+  --warn-bar: #d9b45a;
+  --wave: #9ca1a8;
+
+  --good-bg: rgba(61, 214, 140, 0.1);
+  --good-bd: rgba(61, 214, 140, 0.3);
+  --warn-bg: rgba(245, 192, 74, 0.1);
+  --warn-bd: rgba(245, 192, 74, 0.32);
+  --bad-bg: rgba(255, 94, 77, 0.12);
+  --bad-bd: rgba(255, 94, 77, 0.4);
+  --rec-bg: rgba(255, 94, 77, 0.14);
+  --rec-halo: rgba(255, 94, 77, 0.16);
+
+  /* tipografiýa */
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* radius */
+  --r-xs: 5px;
+  --r-sm: 7px;
+  --r-md: 9px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-card: 14px;
+  --r-panel: 16px;
+  --r-hero: 18px;
+  --r-pill: 999px;
+
+  /* ölçegler */
+  --nav-w: 232px;
+  --topbar-h: 64px;
+  --shadow-menu: 0 18px 40px rgba(0, 0, 0, 0.5);
+}

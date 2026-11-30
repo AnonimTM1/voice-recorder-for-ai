@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ses Ýazgy — Sazlamalar</title>
+<script src="c8fdccf7-1d0a-493f-9eaf-6c4c829077e0"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 1060px; display: flex; flex-wrap: wrap; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 1 232px; background: #121315; border-right: 1px solid #22252A">
+<dc-import name="Gapdal" aktiw="sazlama" hint-size="100%,960px"></dc-import>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<dc-import name="Ustki" sahypa="Sazlamalar" hint-size="100%,64px"></dc-import>
+<main style="box-sizing: border-box; width: 100%; max-width: 920px; padding: 28px 32px 32px; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-label="Taslama" style="border-radius: 16px; background: #16181B; border: 1px solid #23262B">
+<h2 style="margin: 0; padding: 16px 22px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #23262B">Taslama</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 16px 22px; border-bottom: 1px solid #1E2125">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Taslama papkasy</span><span style="font-size: 12px; color: #8B9199">Ýazgylar we metadata.csv şu ýerde saklanýar</span></div>
+<div style="flex: 1 1 360px; display: flex; gap: 8px">
+<input type="text" aria-label="Taslama papkasy" value="~/ses-yazgy/türkmen-ses-v1" readonly="" style="flex: 1; min-width: 0; box-sizing: border-box; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #D5D8DC; font-family: 'IBM Plex Mono', monospace; font-size: 12px; outline: none">
+<button type="button" style="height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">Üýtget</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 16px 22px">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Maksat umumy wagt</span><span style="font-size: 12px; color: #8B9199">Paneldäki ösüş görkezijisi üçin</span></div>
+<div style="flex: 1 1 360px; display: flex; align-items: center; gap: 10px">
+<div style="display: flex; align-items: center; height: 38px; border: 1px solid #2E3238; border-radius: 9px; overflow: hidden">
+<button type="button" aria-label="Maksady azalt" sc-camel-on-click="{{decGoal}}" style="width: 38px; height: 100%; border: none; background: #1A1C20; color: #C9CDD2; font-size: 16px; cursor: pointer">−</button>
+<span style="width: 70px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 14px">{{goal}} sag</span>
+<button type="button" aria-label="Maksady köpelt" sc-camel-on-click="{{incGoal}}" style="width: 38px; height: 100%; border: none; background: #1A1C20; color: #C9CDD2; font-size: 16px; cursor: pointer">+</button>
+</div>
+<span style="font-size: 12px; color: #8B9199">Piper üçin azyndan 1–2 sag maslahat berilýär</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Ýazgy" style="border-radius: 16px; background: #16181B; border: 1px solid #23262B">
+<h2 style="margin: 0; padding: 16px 22px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #23262B">Ýazgy</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 16px 22px; border-bottom: 1px solid #1E2125">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Ýazgy formaty</span><span style="font-size: 12px; color: #8B9199">16 bit · mono WAV</span></div>
+<div style="flex: 1 1 360px; display: flex">
+<div style="display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: #131518; border: 1px solid #24272C">
+<sc-for list="{{formats}}" as="o" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{o.p}}" sc-camel-on-click="{{o.pick}}" style="height: 32px; padding: 0 14px; border-radius: 7px; border: none; background: {{o.bg}}; color: {{o.fg}}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; cursor: pointer">{{o.l}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 16px 22px">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Klip uzynlygynyň çäkleri</span><span style="font-size: 12px; color: #8B9199">Çäkden daşdaky kliplar duýduryş alýar</span></div>
+<div style="flex: 1 1 360px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #8B9199">Iň az
+<input type="number" min="0" max="10" step="0.5" value="{{minS}}" sc-camel-on-change="{{onMin}}" style="box-sizing: border-box; width: 72px; height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #ECEDEE; font-family: 'IBM Plex Mono', monospace; font-size: 13px; outline: none"></label>
+<span style="color: #5B6169">—</span>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #8B9199">Iň köp
+<input type="number" min="5" max="30" step="0.5" value="{{maxS}}" sc-camel-on-change="{{onMax}}" style="box-sizing: border-box; width: 72px; height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #ECEDEE; font-family: 'IBM Plex Mono', monospace; font-size: 13px; outline: none"></label>
+<span style="font-size: 12px; color: #8B9199">sek</span>
+</div>
+</div>
+</section>
+
+<section aria-label="Dil we faýl atlary" style="border-radius: 16px; background: #16181B; border: 1px solid #23262B">
+<h2 style="margin: 0; padding: 16px 22px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #23262B">Dil we faýl atlary</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 16px 22px; border-bottom: 1px solid #1E2125">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Dil kody</span><span style="font-size: 12px; color: #8B9199">metadata we eksport faýllarynda ulanylýar</span></div>
+<div style="flex: 1 1 360px; display: flex; align-items: center; gap: 10px">
+<input type="text" aria-label="Dil kody" value="tk" readonly="" style="box-sizing: border-box; width: 72px; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #ECEDEE; font-family: 'IBM Plex Mono', monospace; font-size: 13px; outline: none">
+<span style="font-size: 13px; color: #A3A8AF">Türkmen dili (latyn elipbiýi)</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; padding: 16px 22px">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 500">Faýl adlandyrma şablony</span><span style="font-size: 12px; color: #8B9199">{nomer:06}, {bap}, {sene} ulanyp bilersiňiz</span></div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px">
+<input type="text" aria-label="Faýl adlandyrma şablony" value="{{tpl}}" sc-camel-on-change="{{onTpl}}" style="box-sizing: border-box; width: 100%; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2E3238; background: #131518; color: #ECEDEE; font-family: 'IBM Plex Mono', monospace; font-size: 13px; outline: none">
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: #8B9199">Mysal:<span style="font-family: 'IBM Plex Mono', monospace; color: #6EE7A8">{{preview}}</span></span>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 4px">
+<sc-if value="{{dirty}}" hint-placeholder-val="{{ false }}">
+<span style="margin-right: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #F5C04A"><span style="width: 7px; height: 7px; border-radius: 50%; background: #F5C04A"></span>Ýatda saklanmadyk üýtgeşmeler bar</span>
+</sc-if>
+<button type="button" sc-camel-on-click="{{reset}}" style="height: 42px; padding: 0 16px; border-radius: 9px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">Ýatyr</button>
+<button type="button" sc-camel-on-click="{{save}}" style="height: 42px; padding: 0 18px; border-radius: 9px; border: none; background: #ECEDEE; color: #0E0F11; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Ýatda sakla</button>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1060}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.base = { goal: 5, fmt: 'WAV · 44,1 kHz', minS: 1, maxS: 15, tpl: 'tk_{nomer:06}.wav' };
+    this.state = Object.assign({}, this.base);
+  }
+  renderVals() {
+    const st = this.state;
+    const b = this.base;
+    const dirty = st.goal !== b.goal || st.fmt !== b.fmt || st.minS !== b.minS || st.maxS !== b.maxS || st.tpl !== b.tpl;
+    const formats = ['WAV · 44,1 kHz', 'WAV · 22,05 kHz'].map((l) => ({
+      l, p: st.fmt === l ? 'true' : 'false',
+      bg: st.fmt === l ? '#2A2E33' : 'transparent',
+      fg: st.fmt === l ? '#F5F6F7' : '#A3A8AF',
+      pick: () => this.setState({ fmt: l })
+    }));
+    const preview = st.tpl
+      .replace(/\{nomer:0?(\d+)\}/g, (m, n) => String(1733).padStart(parseInt(n, 10), '0'))
+      .replace(/\{nomer\}/g, '1733')
+      .replace(/\{bap\}/g, '03')
+      .replace(/\{sene\}/g, '20261130');
+    return {
+      goal: st.goal,
+      decGoal: () => this.setState({ goal: Math.max(1, st.goal - 1) }),
+      incGoal: () => this.setState({ goal: Math.min(50, st.goal + 1) }),
+      formats,
+      minS: st.minS, maxS: st.maxS,
+      onMin: (e) => this.setState({ minS: parseFloat(e.target.value) || 0 }),
+      onMax: (e) => this.setState({ maxS: parseFloat(e.target.value) || 0 }),
+      tpl: st.tpl,
+      onTpl: (e) => this.setState({ tpl: e.target.value }),
+      preview,
+      dirty,
+      reset: () => this.setState(Object.assign({}, b)),
+      save: () => { this.base = Object.assign({}, st); this.forceUpdate(); }
+    };
+  }
+}
+</script>
+
+
+</body></html>

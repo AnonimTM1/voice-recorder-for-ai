@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tk"><head>
+<meta charset="utf-8">
+<title>Ses Ýazgy — Uzyn okamak</title>
+<script src="8612d232-902e-4e15-ba9e-3d9110f35d7e"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; min-height: 1080px; display: flex; flex-wrap: wrap; background: #0E0F11; color: #ECEDEE; font-family: Inter, system-ui, sans-serif">
+<div style="flex: 1 1 232px; background: #121315; border-right: 1px solid #22252A; opacity: 0.35">
+<dc-import name="Gapdal" aktiw="uzyn" hint-size="100%,960px"></dc-import>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div style="opacity: 0.5">
+<dc-import name="Ustki" sahypa="Uzyn okamak" hint-size="100%,64px"></dc-import>
+</div>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; min-width: 0">
+<nav aria-label="Baplar" style="flex: 1 1 260px; max-width: 100%; box-sizing: border-box; padding: 22px 16px; border-right: 1px solid #22252A; background: #101113; display: flex; flex-direction: column; gap: 14px; opacity: 0.55">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600">Baplar</h2>
+<span style="font-size: 12px; color: #8B9199">saýlanan-eserler.pdf · 7 bap</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="7">
+<a href="#" style="display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 9px; text-decoration: none; color: #ECEDEE; background: {{c.bg}}; border: 1px solid {{c.bd}}">
+<span style="width: 22px; height: 22px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: {{c.iconBg}}; border: 1.5px solid {{c.iconBd}}">
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="#08180F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<sc-if value="{{c.rec}}" hint-placeholder-val="{{ false }}"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5E4D"></span></sc-if>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</span>
+<span style="font-size: 11px; color: {{c.stC}}">{{c.st}}</span>
+</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8B9199">{{c.dur}}</span>
+</a>
+</sc-for>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding: 12px 10px 0; border-top: 1px solid #22252A; font-size: 11px; color: #8B9199">
+<span>Her bap aýratyn faýl bolup ýazylýar</span>
+<span style="font-family: 'IBM Plex Mono', monospace; color: #A3A8AF">bap-01.wav … bap-07.wav</span>
+</div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px 40px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; opacity: 0.6">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; color: #8B9199">saýlanan-eserler.pdf</span>
+<h2 style="margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.01em">III bap · Garagum</h2>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="Öňki sahypa" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid #2A2E33; background: transparent; color: #C9CDD2; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF">Sahypa 14 / 212</span>
+<button type="button" aria-label="Indiki sahypa" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid #2A2E33; background: transparent; color: #C9CDD2; cursor: pointer; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+<span style="width: 1px; height: 20px; background: #2A2E33; margin: 0 4px"></span>
+<button type="button" aria-label="Ýazgy ölçegi" style="height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid #2A2E33; background: transparent; color: #C9CDD2; font-family: Inter, system-ui, sans-serif; font-size: 13px; font-weight: 600; cursor: pointer">Aa</button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 12px; opacity: 0.7">
+<div aria-label="Paragraf 3 / 9" style="flex: 1; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px">
+<span style="height: 4px; border-radius: 2px; background: #7D838B"></span>
+<span style="height: 4px; border-radius: 2px; background: #7D838B"></span>
+<span style="height: 4px; border-radius: 2px; background: #FF5E4D"></span>
+<span style="height: 4px; border-radius: 2px; background: #2A2E33"></span>
+<span style="height: 4px; border-radius: 2px; background: #2A2E33"></span>
+<span style="height: 4px; border-radius: 2px; background: #2A2E33"></span>
+<span style="height: 4px; border-radius: 2px; background: #2A2E33"></span>
+<span style="height: 4px; border-radius: 2px; background: #2A2E33"></span>
+<span style="height: 4px; border-radius: 2px; background: #2A2E33"></span>
+</div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A3A8AF">Paragraf 3 / 9</span>
+</div>
+
+<article style="max-width: 780px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px">
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 5px"><svg aria-label="Okaldy" role="img" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7D838B">0:21</span></span>
+<p style="margin: 0; font-size: 21px; line-height: 1.7; color: #7D838B">Garagum çöli Türkmenistanyň çäkleriniň dörtden üç bölegini tutýar. Ilkinji gezek görende ol tükeniksiz we jansyz ýaly bolup görünýär, emma bu pikir aldawdyr.</p>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px">
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding-top: 5px"><svg aria-label="Okaldy" role="img" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#3DD68C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7D838B">0:24</span></span>
+<p style="margin: 0; font-size: 21px; line-height: 1.7; color: #7D838B">Ýaz aýlarynda çäge depeleriniň arasy ýaşyl öwüsýär. Ýylgyn, sazak we çerkez ýaly ösümlikler gysga wagtyň içinde gülleýär, guşlar bolsa uzak ýollardan gelip, täze höwürtgelerini gurýarlar.</p>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; margin: 0 -18px; padding: 18px; border-radius: 14px; background: #16181B; border: 1px solid #2E3238">
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5E4D; opacity: {{blink}}"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #FF8A7D">0:14</span></span>
+<p style="margin: 0; font-size: 24px; line-height: 1.65; font-weight: 500; color: #F5F6F7"><span style="color: #A3A8AF">Çölüň ýaşaýjylary üçin suw hemişe iň gymmatly baýlyk bolupdyr. Gadymy guýular nesilden-nesle geçip, olaryň her biriniň öz ady we taryhy bar. </span><span style="background: rgba(255,94,77,0.14); border-radius: 4px; box-shadow: 0 2px 0 #FF5E4D">Çopanlar guýynyň suwuny dadyp görüp, onuň haýsy ýerden gelýändigini aýdyp bilýärler.</span></p>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px">
+<span style="text-align: right; padding-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7D838B">4</span>
+<p style="margin: 0; font-size: 21px; line-height: 1.7; color: #C9CDD2">Gijelerine asman şeýle bir arassa bolýar welin, ýyldyzlaryň ýagtysyna ýol tapyp bolýar. Kerwençiler müňlerçe ýyl bäri şu ýyldyzlara seredip ugur saýlapdyrlar.</p>
+</div>
+<div style="display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px">
+<span style="text-align: right; padding-top: 5px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7D838B">5</span>
+<p style="margin: 0; font-size: 21px; line-height: 1.7; color: #C9CDD2">Häzir hem çölüň içinde ýaşaýan maldarlar köne däpleri dowam etdirýärler. Olar myhmany çaý bilen garşylap, ýoluň uzaklygyny we howanyň nähili boljakdygyny soraýarlar.</p>
+</div>
+</article>
+</main>
+</div>
+
+<section aria-label="Uzyn ýazgy wagt çyzgysy" style="box-sizing: border-box; padding: 18px 28px 22px; border-top: 1px solid rgba(255,94,77,0.3); background: #121316; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: rgba(255,94,77,0.14); color: #FF8A7D; font-size: 12px; font-weight: 600; letter-spacing: 0.04em"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FF5E4D; opacity: {{blink}}"></span>ÝAZYLÝAR</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 500; color: #FF8A7D">{{timer}}</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #8B9199">bap-03.wav · 44,1 kHz · mono</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #17191C; border: 1px solid #262A2F; font-size: 13px; color: #C9CDD2">
+<svg aria-hidden="true" width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#F5C04A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"></path></svg>
+Sözlemleriň arasynda ~1 sek duruň: awtomatik bölmek has takyk bolar
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="position: relative; height: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #7D838B">
+<sc-for list="{{ticks}}" as="k" hint-placeholder-count="9">
+<span style="position: absolute; left: {{k.x}}%">{{k.l}}</span>
+</sc-for>
+</div>
+<div style="position: relative; height: 96px; border-radius: 10px; background: #0F1012; border: 1px solid #22252A; overflow: hidden">
+<div style="position: absolute; left: 10px; right: 10px; top: 0; bottom: 0; display: flex; align-items: center; gap: 1px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="200">
+<div style="flex: 1 1 0; min-width: 1px; height: {{b.h}}px; border-radius: 1px; background: {{b.c}}"></div>
+</sc-for>
+</div>
+<div style="position: absolute; top: 0; bottom: 0; left: 67.06%; width: 1.79%; background: rgba(245,192,74,0.16); border-left: 1px dashed #F5C04A; border-right: 1px dashed #F5C04A"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 29.96%; width: 2px; background: #ECEDEE"></div>
+<span style="position: absolute; top: 6px; left: calc(29.96% + 4px); height: 18px; padding: 0 6px; border-radius: 4px; background: #ECEDEE; color: #0E0F11; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; display: inline-flex; align-items: center">M1 · 02:31</span>
+<div style="position: absolute; top: 0; bottom: 0; left: 68.85%; width: 2px; background: #F5C04A"></div>
+<span style="position: absolute; top: 6px; left: calc(68.85% + 4px); height: 18px; padding: 0 6px; border-radius: 4px; background: #F5C04A; color: #1A1404; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; display: inline-flex; align-items: center">Täzeden okaldy · 05:47</span>
+<div style="position: absolute; top: 0; bottom: 0; left: 83.7%; width: 2px; background: #ECEDEE"></div>
+<span style="position: absolute; bottom: 6px; left: calc(83.7% + 4px); height: 18px; padding: 0 6px; border-radius: 4px; background: #ECEDEE; color: #0E0F11; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; display: inline-flex; align-items: center">M2 · 07:02</span>
+<div style="position: absolute; top: 0; bottom: 0; left: 98.1%; width: 2px; background: #FF5E4D; box-shadow: 0 0 10px rgba(255,94,77,0.7)"></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px">
+<button type="button" aria-label="Arakesme" style="width: 60px; height: 60px; flex: none; border-radius: 50%; border: none; background: #FF5E4D; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; margin-right: 6px; box-shadow: 0 0 0 6px rgba(255,94,77,0.14)">
+<svg aria-hidden="true" width="20" height="20" sc-camel-view-box="0 0 24 24" fill="#FFFFFF"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+</button>
+<div style="display: flex; flex-direction: column; gap: 4px; margin-right: 12px">
+<span style="font-size: 14px; font-weight: 600">Arakesme</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #8B9199"><kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">Space</kbd>dowam / sakla</span>
+</div>
+<button type="button" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; border-radius: 10px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg>Marker goş
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">M</kbd></button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; border-radius: 10px; border: 1px solid rgba(245,192,74,0.4); background: rgba(245,192,74,0.06); color: #F5C04A; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Soňky sözlemi täzeden oka
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; border: 1px solid rgba(245,192,74,0.4); border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #F5C04A">R</kbd></button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; border-radius: 10px; border: 1px solid #33373D; background: transparent; color: #ECEDEE; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="13" height="13" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg>Diňle
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; border: 1px solid #353940; border-bottom-width: 2px; background: #1A1C20; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #C9CDD2">P</kbd></button>
+<span style="flex: 1 1 20px"></span>
+<button type="button" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 16px; border-radius: 10px; border: none; background: #ECEDEE; color: #0E0F11; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Bölümi tamamla
+<kbd style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; border: 1px solid rgba(0,0,0,0.2); border-bottom-width: 2px; background: rgba(0,0,0,0.06); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0E0F11">Enter</kbd></button>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<button type="button" disabled="" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #2A2E33; background: #17191C; color: #7D838B; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; cursor: not-allowed">
+<svg aria-hidden="true" width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Deňleşdirmä iber</button>
+</div>
+</div>
+<span style="font-size: 12px; color: #8B9199">«Deňleşdirmä iber» bölüm tamamlanandan soň açylar. Täzeden okalan bölekler deňleşdirmede awtomatik aýrylar.</span>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1080}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ t: this.state.t + 1 }), 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const t = this.state.t;
+    const sec = 494.6 + t * 0.1;
+    const m = Math.floor(sec / 60);
+    const s = sec - m * 60;
+    const timer = String(m).padStart(2, '0') + ':' + s.toFixed(1).padStart(4, '0').replace('.', ',');
+
+    const chapters = [
+      { name: 'I bap · Amyderýa', st: 'Deňleşdirildi', stC: '#6EE7A8', dur: '18:42', kind: 'done' },
+      { name: 'II bap · Köpetdag', st: 'Ýazyldy · deňleşdirmä garaşýar', stC: '#C9CDD2', dur: '21:05', kind: 'rec' },
+      { name: 'III bap · Garagum', st: 'Ýazylýar', stC: '#FF8A7D', dur: '08:14', kind: 'now' },
+      { name: 'IV bap · Merw', st: 'Ýazylmadyk', stC: '#8B9199', dur: '—', kind: 'todo' },
+      { name: 'V bap · Nusaý', st: 'Ýazylmadyk', stC: '#8B9199', dur: '—', kind: 'todo' },
+      { name: 'VI bap · Hazar kenary', st: 'Ýazylmadyk', stC: '#8B9199', dur: '—', kind: 'todo' },
+      { name: 'VII bap · Daşoguz', st: 'Ýazylmadyk', stC: '#8B9199', dur: '—', kind: 'todo' }
+    ].map((c) => Object.assign({}, c, {
+      done: c.kind === 'done',
+      rec: c.kind === 'now',
+      bg: c.kind === 'now' ? '#1A1C20' : 'transparent',
+      bd: c.kind === 'now' ? 'rgba(255,94,77,0.35)' : 'transparent',
+      iconBg: c.kind === 'done' ? '#3DD68C' : 'transparent',
+      iconBd: c.kind === 'done' ? '#3DD68C' : c.kind === 'rec' ? '#ECEDEE' : c.kind === 'now' ? '#FF5E4D' : '#4A4F56'
+    }));
+
+    const total = 504;
+    const ticks = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ x: (i * 60 / total * 100).toFixed(2), l: '0' + i + ':00' }));
+
+    const N = 200;
+    const rnd = (i) => { const x = Math.sin(i * 7.137 + 3.71) * 43758.5453; return x - Math.floor(x); };
+    const head = 0.981;
+    const bars = [];
+    for (let i = 0; i < N; i++) {
+      const p = i / N;
+      if (p > head) { bars.push({ h: 2, c: '#2A2E33' }); continue; }
+      const pause = Math.sin(i * 0.83) > 0.9;
+      const env = 0.55 + 0.3 * Math.sin(i * 0.13) + 0.15 * Math.sin(i * 0.41);
+      const a = pause ? 0.06 : Math.max(0.1, Math.min(1, env * (0.5 + 0.5 * rnd(i))));
+      const live = p > head - 0.03;
+      bars.push({ h: Math.round(3 + a * 76), c: live ? '#FF5E4D' : '#9CA1A8' });
+    }
+
+    return { timer, chapters, ticks, bars, blink: Math.floor(t / 5) % 2 === 0 ? 1 : 0.3 };
+  }
+}
+</script>
+
+
+</body></html>
