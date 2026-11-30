@@ -44,4 +44,9 @@ export interface AppSettings {
   noise_floor_db: number | null;
   noise_floor_at: string | null;
   noise_floor_note: string;
+  filter_min_words: number;
+  filter_max_words: number;
+  filter_no_numbers: boolean;
+  filter_dedup: boolean;
+  sentence_mode: "random" | "seq";
 }

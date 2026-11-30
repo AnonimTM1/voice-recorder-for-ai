@@ -7,6 +7,7 @@ import threading
 from pathlib import Path
 from typing import Optional
 
+from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, SQLModel, create_engine, select
 
@@ -23,7 +24,13 @@ DEFAULT_SETTINGS = {
     "language": "tk",
     "name_template": "tk_{nomer:06}.wav",
     "align_conf_threshold": 0.7,
-    "abbreviations": ["ýa-da", "b.m.", "we ş.m.", "ş.m.", "s.", "sah.", "g.", "ý."],
+    "abbreviations": ["b.m.", "we ş.m.", "ş.m.", "ýa-da", "s.", "sah.", "g.", "ý.", "döw.", "prof.", "dr.", "doç.", "k.", "t.", "b.e.", "m.ö.", "çap."],
+    # sözlem süzgüçleri / tertibi (Sözlem ýazgysy)
+    "filter_min_words": 4,
+    "filter_max_words": 24,
+    "filter_no_numbers": True,
+    "filter_dedup": True,
+    "sentence_mode": "random",
     "silence_threshold_db": -42,
     "silence_hold_s": 1.2,
     "auto_stop": True,
@@ -44,11 +51,31 @@ class ProjectError(Exception):
     pass
 
 
+def migrate(engine: Engine) -> None:
+    """create_all tek-tük sütun goşmaýar: modelde bar, DB-de ýok sütunlary ALTER TABLE bilen goşýar."""
+    insp = inspect(engine)
+    with engine.begin() as conn:
+        for table in SQLModel.metadata.sorted_tables:
+            if not insp.has_table(table.name):
+                continue
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            for col in table.columns:
+                if col.name in have:
+                    continue
+                typ = col.type.compile(engine.dialect)
+                default = ""
+                if col.default is not None and getattr(col.default, "is_scalar", False):
+                    v = col.default.arg
+                    default = f" DEFAULT {int(v) if isinstance(v, bool) else repr(v)}"
+                conn.execute(text(f'ALTER TABLE "{table.name}" ADD COLUMN "{col.name}" {typ}{default}'))
+
+
 class ProjectManager:
     def __init__(self) -> None:
         self.path: Optional[Path] = None
         self.engine: Optional[Engine] = None
         self._lock = threading.Lock()
+        self.on_open: list = []   # taslama açylanda çagyrylýan hook-lar (path)
 
     # ---- state (soňky açylan taslama) ----
     @staticmethod
@@ -81,11 +108,17 @@ class ProjectManager:
             connect_args={"check_same_thread": False},
         )
         SQLModel.metadata.create_all(engine)
+        migrate(engine)
         with self._lock:
             if self.engine is not None:
                 self.engine.dispose()
             self.engine = engine
             self.path = path
+        for hook in self.on_open:
+            try:
+                hook(path)
+            except Exception as e:
+                print("on_open hook error:", e)
 
     def create(self, folder: str, name: Optional[str] = None) -> dict:
         if not folder or not folder.strip():

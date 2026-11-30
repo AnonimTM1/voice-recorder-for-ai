@@ -28,10 +28,10 @@ export class AudioEngine {
 
   private levelCbs = new Set<(l: Level) => void>();
   private lostCbs = new Set<(partial: Captured | null) => void>();
-  private blockCbs = new Set<(rmsDb: number) => void>();
+  private blockCbs = new Set<(rmsDb: number, peak: number) => void>();
   onLevel(cb: (l: Level) => void) { this.levelCbs.add(cb); return () => { this.levelCbs.delete(cb); }; }
   onLost(cb: (p: Captured | null) => void) { this.lostCbs.add(cb); return () => { this.lostCbs.delete(cb); }; }
-  onBlock(cb: (rmsDb: number) => void) { this.blockCbs.add(cb); return () => { this.blockCbs.delete(cb); }; }
+  onBlock(cb: (rmsDb: number, peak: number) => void) { this.blockCbs.add(cb); return () => { this.blockCbs.delete(cb); }; }
 
   get isOpen() { return !!this.ctx; }
   get sampleRate() { return this.ctx?.sampleRate ?? 0; }
@@ -72,7 +72,7 @@ export class AudioEngine {
     this.accSq += d.sumSq; this.accN++; this.accPeak = Math.max(this.accPeak, d.peak);
     if (this.blockCbs.size) {
       const r = toDb(Math.sqrt(d.sumSq / this.blockLen));
-      this.blockCbs.forEach((cb) => cb(r));
+      this.blockCbs.forEach((cb) => cb(r, d.peak));
     }
     const now = performance.now();
     if (now - this.lastTs >= 33) {

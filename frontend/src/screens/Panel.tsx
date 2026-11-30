@@ -44,7 +44,7 @@ export function Panel() {
   const maxBin = Math.max(...d.bins);
   const maxDay = Math.max(...d.days.map((x) => x[1]));
   return (
-    <Shell total={bos ? "0 min" : "2 sag 24 min"}>
+    <Shell>
       <main style={{ boxSizing: "border-box", width: "100%", maxWidth: 1240, padding: "28px 32px 40px", display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>

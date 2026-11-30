@@ -2,6 +2,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ROUTES, TITLES, useUI, type Route } from "../store";
 import { useLevel, useMic } from "../audio/mic";
 import { khz } from "../lib/fmt";
+import { useClips } from "../lib/clipsStore";
+import { useProject } from "../lib/live";
+import { fmtClock, useSession } from "../lib/session";
 import { Icon, type IconName } from "./Icon";
 
 export function useTick(ms: number, active = true) {
@@ -31,6 +34,7 @@ const NAV: { title: string; items: { r: Route; label: string; icon: IconName; ri
 ];
 
 export function Nav() {
+  const clipCount = useClips((s) => s.counts.all);
   const route = useUI((s) => s.route);
   const go = useUI((s) => s.go);
   return (
@@ -51,7 +55,7 @@ export function Nav() {
             <button key={it.r} type="button" className={"nav-link" + (route === it.r ? " on" : "")} aria-current={route === it.r ? "page" : undefined} onClick={() => go(it.r)}>
               <Icon name={it.icon} size={18} />
               <span style={{ flex: 1 }}>{it.label}</span>
-              {it.right}
+              {it.r === "toplum" ? <span className="nav-count">{String(clipCount).replace(/\B(?=(\d{3})+(?!\d))/g, " ")}</span> : it.right}
             </button>
           ))}
         </div>
@@ -72,11 +76,18 @@ export function Nav() {
   );
 }
 
-export function TopBar({ title, micOn: micOverride, total = "2 sag 24 min", session = "38:12" }: { title?: string; micOn?: boolean; total?: string; session?: string }) {
+export function TopBar({ title, micOn: micOverride, total, session }: { title?: string; micOn?: boolean; total?: string; session?: string }) {
   const route = useUI((s) => s.route);
   const go = useUI((s) => s.go);
   const mic = useMic();
   const lvl = useLevel();
+  const projectName = useProject((p) => p.project?.name);
+  const totalSec = useClips((c) => c.totalDuration);
+  const sStart = useSession((x) => x.start);
+  const tick1 = useTick(1000);
+  void tick1;
+  const totalTxt = total ?? (totalSec < 60 ? `${Math.round(totalSec)} sek` : totalSec < 3600 ? `${Math.round(totalSec / 60)} min` : `${Math.floor(totalSec / 3600)} sag ${Math.round((totalSec % 3600) / 60)} min`);
+  const sessTxt = session ?? fmtClock(Date.now() - sStart);
   // micOn berilmese hakyky mikrofon ýagdaýy görkezilýär (dizaýn ýagdaýlary üçin mock mümkin)
   const real = micOverride === undefined;
   const micOn = real ? mic.status === "live" : micOverride;
@@ -98,7 +109,7 @@ export function TopBar({ title, micOn: micOverride, total = "2 sag 24 min", sess
         <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", whiteSpace: "nowrap" }}>{title ?? TITLES[route]}</h1>
         <span aria-hidden="true" style={{ width: 1, height: 20, background: "var(--border-2)" }} />
         <button type="button" onClick={() => go("toplum", { bos: "1" })} style={{ display: "flex", alignItems: "center", gap: 8, height: 36, padding: "0 12px", borderRadius: 8, border: "1px solid var(--border-2)", background: "var(--surface)", color: "var(--text)", fontSize: 13, fontWeight: 500 }}>
-          <span style={{ color: "var(--muted)" }}>Taslama</span><span>türkmen-ses-v1</span>
+          <span style={{ color: "var(--muted)" }}>Taslama</span><span>{projectName ?? "—"}</span>
           <Icon name="chevDown" size={14} stroke={2} color="var(--muted)" />
         </button>
       </div>
@@ -123,11 +134,11 @@ export function TopBar({ title, micOn: micOverride, total = "2 sag 24 min", sess
         )}
         <div style={{ display: "flex", flexDirection: "column", gap: 1, padding: "0 4px 0 8px" }}>
           <span style={{ fontSize: 11, color: "var(--muted)" }}>Jemi ýazgy</span>
-          <span className="mono" style={{ fontSize: 13, fontWeight: 500 }}>{total}</span>
+          <span className="mono" style={{ fontSize: 13, fontWeight: 500 }}>{totalTxt}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 1, paddingLeft: 12, borderLeft: "1px solid var(--border-2)" }}>
           <span style={{ fontSize: 11, color: "var(--muted)" }}>Seans</span>
-          <span className="mono" style={{ fontSize: 13, fontWeight: 500 }}>{session}</span>
+          <span className="mono" style={{ fontSize: 13, fontWeight: 500 }}>{sessTxt}</span>
         </div>
       </div>
     </header>
@@ -154,12 +165,6 @@ export { ROUTES };
 /* ---------- Dizaýn ýagdaýlaryny çalyşmak üçin kiçi zolak ---------- */
 const VARIANTS: Partial<Record<Route, { key: string; label: string; options: [string, string][] }[]>> = {
   panel: [{ key: "bos", label: "Panel", options: [["", "Dolu"], ["1", "Boş"]] }],
-  sozlem: [
-    { key: "durum", label: "Ýagdaý", options: [["", "Taýýar"], ["recording", "Ýazylýar"], ["review", "Barlag"]] },
-    { key: "hil", label: "Hil", options: [["", "Gowy"], ["erbet", "Erbet"]] },
-    { key: "pdf", label: "PDF", options: [["", "Bar"], ["0", "Ýok"]] },
-    { key: "mic", label: "Mikrofon", options: [["", "Bar"], ["0", "Kesildi"]] },
-  ],
   toplum: [{ key: "bos", label: "Toplum", options: [["", "Dolu"], ["1", "Papka ýok"]] }],
   denles: [{ key: "durum", label: "Ýagdaý", options: [["", "Taýýar"], ["isleyar", "Işlenýär"]] }],
 };

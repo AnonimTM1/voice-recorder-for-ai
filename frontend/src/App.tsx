@@ -1,6 +1,8 @@
 ﻿import { useEffect } from "react";
 import { useUI } from "./store";
 import { useMic } from "./audio/mic";
+import { startLive, useProject } from "./lib/live";
+import { useClips } from "./lib/clipsStore";
 import { DevBar } from "./components/Shell";
 import { ModalHost, ToastHost, Kbd } from "./components/ui";
 import { Panel } from "./screens/Panel";
@@ -27,6 +29,9 @@ const SHORTCUTS: [string, string][] = [
 export default function App() {
   const route = useUI((s) => s.route);
   const openModal = useUI((s) => s.openModal);
+  useEffect(() => { startLive(); }, []);
+  const hasProject = useProject((p) => !!p.project);
+  useEffect(() => { if (hasProject) void useClips.getState().fetch(); }, [hasProject]);
   useEffect(() => { if (!window.location.hash.startsWith("#/__mictest")) void useMic.getState().init(); }, []);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {

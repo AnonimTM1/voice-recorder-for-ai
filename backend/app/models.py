@@ -37,6 +37,9 @@ class Sentence(SQLModel, table=True):
     edited_text: Optional[str] = None
     # new | recorded | skipped
     status: str = "new"
+    words: int = 0
+    has_digit: bool = False
+    non_latin: bool = False
 
 
 class Clip(SQLModel, table=True):
@@ -53,10 +56,17 @@ class Clip(SQLModel, table=True):
     clip_count: int = 0
     lead_silence: float = 0.0
     tail_silence: float = 0.0
-    # ok | warn | bad | none (Tekstsiz)
+    # ok | warn | bad | none (Tekstsiz): täsirli ýagdaý = status_override ýa-da (tekst ýok ? none : quality)
     status: str = "ok"
-    reasons: str = "[]"  # JSON list
+    quality: str = "ok"            # awtomatik kalite netijesi: ok | warn | bad
+    status_override: Optional[str] = None
+    reasons: str = "[]"            # JSON: [{"sev": "warn", "text": "..."}]
+    clip_events: int = 0
+    noise_db: Optional[float] = None
+    mtime: float = 0.0
+    size: int = 0
     deleted: bool = False
+    trash_path: Optional[str] = None
     created_at: datetime = Field(default_factory=now)
 
 

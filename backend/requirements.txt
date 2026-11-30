@@ -7,3 +7,4 @@ soundfile
 numpy
 pyloudnorm
 python-multipart
+soxr
