@@ -23,6 +23,8 @@ export class AudioEngine {
   private blockLen = 1024;
   clipEvents = 0;
   private inClip = false;
+  // uzyn ýazgy: bölek-bölek akym (her ~5 sek)
+  private streamer: { cb: (ch: Float32Array[], frames: number) => void; every: number; chunks: Float32Array[][]; frames: number; paused: boolean; total: number } | null = null;
   trackSettings: MediaTrackSettings | null = null;
   deviceLabel = "";
 
@@ -67,6 +69,11 @@ export class AudioEngine {
 
   private handleBlock(d: { ch: Float32Array[]; peak: number; sumSq: number; clip: number }) {
     if (this.capturing) this.chunks.push(d.ch);
+    const st = this.streamer;
+    if (st && !st.paused) {
+      st.chunks.push(d.ch); st.frames += d.ch[0].length; st.total += d.ch[0].length;
+      if (st.frames >= st.every) this.flushStream();
+    }
     if (d.clip > 0) { if (!this.inClip) this.clipEvents++; this.inClip = true; } else this.inClip = false;
     this.blockLen = d.ch[0].length;
     this.accSq += d.sumSq; this.accN++; this.accPeak = Math.max(this.accPeak, d.peak);
@@ -102,8 +109,30 @@ export class AudioEngine {
     return { channels: out, sampleRate: this.sampleRate };
   }
 
+  /** Akym: her `everySec` sekuntda cb(ch, frames) çagyrylýar. pause/resume arasynda gelen ses ýazylmaýar. */
+  startStream(cb: (ch: Float32Array[], frames: number) => void, everySec = 5) {
+    this.streamer = { cb, every: Math.round(everySec * this.sampleRate), chunks: [], frames: 0, paused: false, total: 0 };
+  }
+  pauseStream() { if (this.streamer) { this.flushStream(); this.streamer.paused = true; } }
+  resumeStream() { if (this.streamer) this.streamer.paused = false; }
+  get streamPaused() { return !!this.streamer?.paused; }
+  get streamFrames() { return this.streamer?.total ?? 0; }
+  /** Galan sesi iberip akymy ýapýar. */
+  endStream() { this.flushStream(); this.streamer = null; }
+  private flushStream() {
+    const st = this.streamer;
+    if (!st || !st.chunks.length) return;
+    const nch = st.chunks[0].length;
+    const out = Array.from({ length: nch }, () => new Float32Array(st.frames));
+    let o = 0;
+    for (const c of st.chunks) { for (let k = 0; k < nch; k++) out[k].set(c[k], o); o += c[0].length; }
+    st.chunks = []; const n = st.frames; st.frames = 0;
+    st.cb(out, n);
+  }
+
   /** Mikrofon kesilende: ýazga alynýan bolsa şu wagta çenli ýazylan sesi halas edýär. */
   private handleLost() {
+    if (this.streamer) { this.flushStream(); }   // galan bölek iberilýär; ýazgy diskde saklanýar
     let partial: Captured | null = null;
     if (this.capturing) { partial = this.collect(); this.capturing = false; }
     const cbs = [...this.lostCbs];

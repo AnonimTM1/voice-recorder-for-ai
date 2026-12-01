@@ -23,6 +23,7 @@ class Source(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     filename: str
     kind: str = "pdf"  # pdf | text
+    role: str = "sentences"  # sentences (Sözlem ýazgysy) | long (Uzyn okamak)
     pages: int = 0
     sentence_count: int = 0
     created_at: datetime = Field(default_factory=now)
@@ -71,16 +72,31 @@ class Clip(SQLModel, table=True):
 
 
 class LongRecording(SQLModel, table=True):
+    """Uzyn okamak: bir bap (bölüm). Ses long/<name>.wav, tekst DB-de (paragraflar boş setir bilen)."""
     id: Optional[int] = Field(default=None, primary_key=True)
     source_id: Optional[int] = Field(default=None, foreign_key="source.id")
+    idx: int = 0
     name: str  # bap-03
     title: str = ""
     text: str = ""
+    paragraph_pages: str = "[]"   # JSON: her paragrafyň sahypasy
+    page_from: int = 0
+    page_to: int = 0
     filename: Optional[str] = None
     duration: float = 0.0
-    # todo | recorded | aligned
+    sample_rate: int = 0
+    channels: int = 1
+    bit_depth: str = "16"
+    # todo | recording | recorded | aligned
     status: str = "todo"
-    markers: str = "[]"  # JSON: [{t, kind, label}]
+    markers: str = "[]"       # JSON: [{id, t, kind: m|again, label}]
+    para_marks: str = "[]"    # JSON: [{p, t}] paragraf başlanan wagt (sek)
+    # hizalama işi: idle | queued | running | done | error | cancelled
+    align_state: str = "idle"
+    align_progress: float = 0.0
+    align_step: int = 0
+    align_detail: str = ""
+    align_error: str = ""
     created_at: datetime = Field(default_factory=now)
 
 
@@ -91,9 +107,13 @@ class Segment(SQLModel, table=True):
     start: float = 0.0
     end: float = 0.0
     text: str = ""
+    heard: str = ""            # CTC (MMS_FA) greedy çözgüt, latynlaşdyrylan görnüş
+    words: str = "[]"          # JSON: [[söz, başlangyç, soňy, ynam], ...]
     confidence: float = 0.0
     flagged: bool = False
+    flag_reason: str = ""
     accepted: bool = False
+    clip_id: Optional[int] = None
 
 
 class Settings(SQLModel, table=True):

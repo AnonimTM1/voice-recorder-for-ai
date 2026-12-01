@@ -3,6 +3,8 @@ import { ROUTES, TITLES, useUI, type Route } from "../store";
 import { useLevel, useMic } from "../audio/mic";
 import { khz } from "../lib/fmt";
 import { useClips } from "../lib/clipsStore";
+import { useLong } from "../lib/longStore";
+import { useSettings } from "../audio/mic";
 import { useProject } from "../lib/live";
 import { fmtClock, useSession } from "../lib/session";
 import { Icon, type IconName } from "./Icon";
@@ -25,7 +27,7 @@ const NAV: { title: string; items: { r: Route; label: string; icon: IconName; ri
   ] },
   { title: "Maglumat", items: [
     { r: "toplum", label: "Maglumat toplumy", icon: "db", right: <span className="nav-count">1 732</span> },
-    { r: "denles", label: "Deňleşdirme", icon: "align", right: <span className="nav-badge">9</span> },
+    { r: "denles", label: "Deňleşdirme", icon: "align" },
   ] },
   { title: "Enjam", items: [
     { r: "mikrofon", label: "Mikrofon", icon: "sliders" },
@@ -35,6 +37,8 @@ const NAV: { title: string; items: { r: Route; label: string; icon: IconName; ri
 
 export function Nav() {
   const clipCount = useClips((s) => s.counts.all);
+  const fmt = useSettings((x) => x.s);
+  const lowCount = useLong((s) => s.chapters.reduce((a, c) => a + (c.low ?? 0), 0));
   const route = useUI((s) => s.route);
   const go = useUI((s) => s.go);
   return (
@@ -55,7 +59,7 @@ export function Nav() {
             <button key={it.r} type="button" className={"nav-link" + (route === it.r ? " on" : "")} aria-current={route === it.r ? "page" : undefined} onClick={() => go(it.r)}>
               <Icon name={it.icon} size={18} />
               <span style={{ flex: 1 }}>{it.label}</span>
-              {it.r === "toplum" ? <span className="nav-count">{String(clipCount).replace(/\B(?=(\d{3})+(?!\d))/g, " ")}</span> : it.right}
+              {it.r === "toplum" ? <span className="nav-count">{String(clipCount).replace(/\B(?=(\d{3})+(?!\d))/g, " ")}</span> : it.r === "denles" ? (lowCount > 0 ? <span className="nav-badge">{lowCount}</span> : null) : it.right}
             </button>
           ))}
         </div>
@@ -63,7 +67,7 @@ export function Nav() {
       <div className="nav-foot">
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           <span style={{ fontSize: 12, color: "var(--muted)" }}>Ýazgy formaty</span>
-          <span className="mono" style={{ fontSize: 12, color: "var(--text-2)" }}>WAV · 44,1 kHz · 16 bit · mono</span>
+          <span className="mono" style={{ fontSize: 12, color: "var(--text-2)" }}>WAV · {khz(fmt?.sample_rate ?? 44100)} kHz · {fmt?.bit_depth === "32f" ? "32 bit float" : `${fmt?.bit_depth ?? "16"} bit`} · {(fmt?.channels ?? 1) === 1 ? "mono" : "stereo"}</span>
         </div>
         <div style={{ height: 1, background: "var(--border)" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

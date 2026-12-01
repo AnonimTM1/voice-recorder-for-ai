@@ -10,8 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Optional
 
-from fastapi import APIRouter, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy import func, or_
 from sqlmodel import Session, select
@@ -28,6 +28,40 @@ router = APIRouter()
 audio_router = APIRouter()
 
 Broadcast = Callable[[str, Optional[dict]], "asyncio.Future | None"]
+
+
+def wav_response(path: Path, request: Request, media_type: str = "audio/wav"):
+    """Range (206) bilen faýl hyzmaty — Starlette-iň köne wersiýalarynda FileResponse Range bilmeýär."""
+    size = path.stat().st_size
+    hdr = {"Accept-Ranges": "bytes", "Cache-Control": "no-cache"}
+    rng = request.headers.get("range")
+    if not rng:
+        return FileResponse(path, media_type=media_type, headers=hdr)
+    import re as _re
+    m = _re.fullmatch(r"bytes=(\d*)-(\d*)", rng.strip())
+    if not m or (not m.group(1) and not m.group(2)):
+        return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+    if m.group(1):
+        a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else size - 1
+    else:
+        n = int(m.group(2)); a = max(0, size - n); b = size - 1
+    b = min(b, size - 1)
+    if a > b or a >= size:
+        return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+
+    def gen():
+        with path.open("rb") as f:
+            f.seek(a)
+            left = b - a + 1
+            while left > 0:
+                chunk = f.read(min(1024 * 1024, left))
+                if not chunk:
+                    break
+                left -= len(chunk)
+                yield chunk
+
+    return StreamingResponse(gen(), status_code=206, media_type=media_type,
+                             headers={**hdr, "Content-Range": f"bytes {a}-{b}/{size}", "Content-Length": str(b - a + 1)})
 
 
 def effective_status(c: Clip) -> str:
@@ -94,6 +128,7 @@ class ClipService:
         self.broadcast: Optional[Callable] = None
         self._timers: dict[str, threading.Timer] = {}
         self._lock = threading.Lock()
+        self._sync_lock = threading.RLock()
         self.root: Optional[Path] = None
 
     # -- baglanyşyk
@@ -163,6 +198,11 @@ class ClipService:
 
     # -- bir WAV-y DB bilen deňleşdir
     def sync_wav(self, path: Path, force: bool = False) -> Optional[Clip]:
+        # izleýji (watchdog) bilen API bir wagtda syn etse, ikisi hem INSERT etmesin (UNIQUE ýalňyşlygy)
+        with self._sync_lock:
+            return self._sync_wav(path, force)
+
+    def _sync_wav(self, path: Path, force: bool = False) -> Optional[Clip]:
         if not path.exists() or not self._stable(path):
             return None
         st = path.stat()
@@ -466,7 +506,7 @@ def bulk(body: BulkBody):
 
 
 @audio_router.get("/audio/{cid}")
-def audio(cid: int):
+def audio(cid: int, request: Request):
     """WAV hyzmaty; Starlette FileResponse Range (206) goldaýar — brauzer/wavesurfer üçin."""
     proj = _proj()
     with manager.session() as s:
@@ -474,7 +514,7 @@ def audio(cid: int):
         path = proj / (c.trash_path if c.deleted and c.trash_path else f"clips/{c.filename}")
     if not path.exists():
         raise HTTPException(404, "Faýl ýok")
-    return FileResponse(path, media_type="audio/wav", filename=None, headers={"Cache-Control": "no-cache"})
+    return wav_response(path, request)
 
 
 class TrimBody(BaseModel):

@@ -14,8 +14,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from . import clips as clips_mod
+from . import aligning as aligning_mod
 from . import exports as exports_mod
+from . import longform as longform_mod
 from . import records as records_mod
+from . import stats as stats_mod
 from .db import ProjectError, manager
 
 
@@ -42,6 +45,7 @@ async def lifespan(app: FastAPI):
     clips_mod.service.loop = asyncio.get_running_loop()
     clips_mod.service.broadcast = hub.broadcast
     manager.on_open.append(clips_mod.service.start)
+    manager.on_open.append(aligning_mod.reset_stale)
     manager.open_last()
     yield
     clips_mod.service.stop()
@@ -68,7 +72,11 @@ class OpenBody(BaseModel):
 app.include_router(clips_mod.router)
 app.include_router(records_mod.router)
 app.include_router(exports_mod.router)
+app.include_router(longform_mod.router)
+app.include_router(aligning_mod.router)
+app.include_router(stats_mod.router)
 app.include_router(clips_mod.audio_router)
+app.include_router(longform_mod.audio_router)
 
 
 @app.get("/api/health")

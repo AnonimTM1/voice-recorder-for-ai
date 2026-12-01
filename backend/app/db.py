@@ -24,6 +24,7 @@ DEFAULT_SETTINGS = {
     "language": "tk",
     "name_template": "tk_{nomer:06}.wav",
     "align_conf_threshold": 0.7,
+    "last_mode": "sozlem",       # Panel «Ýazga dowam et» soňky ulanylan režime barýar: sozlem | uzyn
     "abbreviations": ["b.m.", "we ş.m.", "ş.m.", "ýa-da", "s.", "sah.", "g.", "ý.", "döw.", "prof.", "dr.", "doç.", "k.", "t.", "b.e.", "m.ö.", "çap."],
     # sözlem süzgüçleri / tertibi (Sözlem ýazgysy)
     "filter_min_words": 4,

@@ -43,7 +43,7 @@ def _flt(cfg: dict):
 
 
 def _active_source(s) -> Optional[Source]:
-    return s.exec(select(Source).order_by(Source.id.desc())).first()
+    return s.exec(select(Source).where(Source.role == "sentences").order_by(Source.id.desc())).first()
 
 
 def summary() -> dict:
@@ -231,7 +231,7 @@ async def analyze(request: Request):
 
 def _next_filename(s, cfg: dict) -> str:
     nums = []
-    for (fn,) in s.exec(select(Clip.filename)).all():
+    for fn in s.exec(select(Clip.filename)).all():
         m = re.search(r"(\d+)\.wav$", fn)
         if m:
             nums.append(int(m.group(1)))

@@ -16,9 +16,9 @@ Bu dosya, başka bilgisayarda (ev) kaldığın yerden devam edebilmen için. Kur
 - [x] Adım 3 — veri katmanı, kalite analizi (`backend/quality.py`), klasör izleme, peaks, `/audio/{id}` (Range). Veri Seti ekranı gerçek API'ye bağlı. Doğrulama: `backend/tests/live_check.py` (sunucu açıkken çalıştır; 30 kontrol)
 - [x] Adım 4 — Cümle Kaydı (PDF, cümle bölücü, filtreler, kayıt akışı). Testler: `backend/tests/test_sentences.py` (sunucu gerekmez), `live_record.py` (sunucu açık), `ui_record.py` (sunucu + Vite açık; Edge + sahte mikrofon + CDP). Gerçek Türkmence PDF ile 10 cümle kaydı + tutarlılık kontrolü evde yapılmalı
 - [x] Adım 5 — Veri Seti detay (wavesurfer + kırpma), toplu normalize, dışa aktarma (Piper / STT / istatistik). Testler: `backend/tests/live_export.py` (sunucu açık), `ui_export.py` (sunucu + Vite açık)
-- [ ] Adım 6 — Uzun Okuma (5 sn'lik parça yükleme, işaretçiler)
-- [ ] Adım 7 — MMS_FA ile cümlelere bölme + Hizalama ekranı + CLI (`python -m align`)
-- [ ] Adım 8 — Panel/Ayarlar gerçek veri, kısayollar, uçtan uca test, README
+- [x] Adım 6 — Uzun Okuma (PDF/TXT → bölümler, 5 sn'lik parça yükleme, işaretçiler). Testler: `backend/tests/test_long.py` (sunucusuz), `ui_long.py` (sunucu + Vite; sayfa ortasında yenileme)
+- [x] Adım 7 — MMS_FA ile cümlelere bölme + Hizalama ekranı + CLI (`python -m align`). Testler: `test_align_pipeline.py` (model gerekir), `test_align_api.py` (modelsiz)
+- [x] Adım 8 — Panel/Ayarlar gerçek veri, kısayollar, uçtan uca test (`ui_e2e.py`), README
 
 ### Adım 2: evde mutlaka dene (mikrofon takılıyken)
 1. `#/mikrofon`: cihaz listesi dolu mu, "Echo / Şuw / AGC" satırları **öçük** mü.
@@ -117,9 +117,31 @@ Doğrulama: Adım 6'daki kayıtla çalıştır; rastgele 10 segmenti dinleyip c�
 - Port notu: bu bilgisayarda 8000'i başka bir uygulama (TmBiz) 0.0.0.0'da tutuyordu; benim sunucum 127.0.0.1:8000'e bağlanınca çalıştı. Evde çakışma olursa `dev.ps1` ve `vite.config.ts` içindeki portu değiştir.
 - «Täzeden normalizasiýa et» artık gerçek normalizasyon yapar (−20 LUFS); eski «yeniden analiz» bulk action'ı `reanalyze` olarak API'de duruyor.
 
+## Adım 6 notları
+- Çeşme `Source.role = "long"`; Sözlem ýazgysynyň aktiw çeşmesi yalnız `role = "sentences"` olanlardan alınır. PDF içindekiler (TOC) varsa baplar otomatik; yoksa «Baplary kesgitle»: sahypa aralygy (`1-12 Giriş; 13-30 I bap`), başlık kalıbı (regex) veya tutuş dosya. Yazılmış baplar yeniden tanımlamada korunur.
+- Ses diske her 5 sn'de `POST /api/long/{id}/chunk?offset=<kadr>` ile eklenir; WAV başlığı her parçadan sonra güncellenir (dosya her an okunur). `offset` ile tekrar gönderim güvenlidir. Sayfa yenilense «Ýarym galan ýazgy» olarak kalır, «Dowam et» ile devam edilir; «Täzeden ýaz» eski dosyayı `trash/long/` içine taşır.
+- Tasarım ile plan çakışması: plan «↓ veya Space bir sonraki paragrafa» diyor, tasarım `Space = dowam / sakla`. Tasarım esas alındı: **Space** duraklat/devam, **↓/↑** cümle (paragraf sonunda sonraki paragraf).
+- Kayıt denetleyicisi `frontend/src/lib/longRec.ts` ekrandan bağımsızdır (başka ekrana geçince kayıt kesilmez); mikrofon kesilirse kayıt duraklar, disktekiler korunur.
+- Bu bilgisayarda Starlette 0.38 `FileResponse` için Range desteklemiyordu: `clips.wav_response` kendi Range (206) yanıtını verir; `/audio/{id}` ve `/audio/long/{id}` bunu kullanır.
+
+## Adım 7 notları
+- Yol: `torchaudio.pipelines.MMS_FA` + `torchaudio.functional.forced_align` (torchaudio 2.5.1'de var; yedek `ctc-forced-aligner` gerekmedi). `get_model(with_star=True)`; model `~/.cache/torch/hub/checkpoints/model.pt` (1,26 GB; dl.fbaipublicfiles.com yavaşsa Range ile paralel indirilebilir).
+- Uzun bölüm: emission 30 sn pencerelerle (1 sn bağlam); hizalama 45 sn pencerelerle ilerler, pencere sonunda 6 sn içinde biten cümleler sonraki pencereye bırakılır. Sözler arasına `<star>`.
+- «Eşidilen (ASR)» = MMS_FA'nın serbest CTC çözümü, **latinleştirilmiş** (a-z'). Gerçek ASR modeli eklenmedi. «Eşidileni kabul et» uyuşmayan kelimeleri bu latin biçimiyle metne yazar, diakritikleri elle düzeltmek gerekir (uyarı gösterilir).
+- Segment sınır sürükleme **özel pointer-event tutamaçlarıyla** yapıldı (tasarımdaki hücre düzenini birebir korumak için); wavesurfer regions yalnızca Veri Seti kırpma ekranında kullanılıyor.
+- uroman Türkmen `ç`'yi `s` yapıyordu; ön eşleme `ç→ch`, `ž→zh` (`align/textprep.py`).
+- Doğrulama: SAPI ile üretilen İngilizce 8 cümlelik ses (arası 1,1 sn sessizlik): 8/8 segment, ynam ≈ 0,97, GPU'da 8,6 sn; bir cümlenin iki kez okunduğu ses: yine 8 segment (tekrar star ile yutuldu). **Gerçek Türkmence kayıtla 10 segment dinleme ve kesilme kontrolü evde yapılmalı.**
+- Backend sunucusu yeniden başlarsa «çalışıyor» görünen işler `error` olur (`aligning.reset_stale`).
+
+## Adım 8 notları
+- Panel `/api/stats/panel` ile gerçek veri (WebSocket olaylarıyla yenilenir). `last_mode` ayarı «Ýazga dowam et» düğmesini son kullanılan moda gönderir.
+- Ayarlar: proje klasörü değiştirme (aç/oluştur), dil kodu, hizalama güven eşiği, kısaltma listesi eklendi (tasarımdaki satır stilinde).
+- Önceki adımlardan kalan hatalar düzeltildi: `records._next_filename` ikinci kayıttan itibaren çöküyordu (`for (fn,) in ...`); `ClipService.sync_wav` watchdog ile API arasında yarışıyordu (UNIQUE hatası) → kilit eklendi; `App.tsx` kısayol listesi bozuk (mojibake) idi.
+- Uçtan uca test `backend/tests/ui_e2e.py <ses.wav> <metin.txt>`: Edge `--use-file-for-fake-audio-capture` ile gerçek (SAPI) ses verilir.
+
 ## Bilinen notlar / kararlar
 - Tasarımdaki "mikrofon kesildi" uyarısı "ýarym galan ýazgy ýatyryldy" diyordu; kuralın (kayıt kaybolmasın) gereği kesilen kayıt `trash/recovered_*.wav` olarak saklanıyor ve uyarı metni buna göre değişti.
 - Ümsümlik synagy eşikleri tasarımda −55/−45 idi; istek metnine uyularak −60/−50 yapıldı, çubuk oranları ve etiketler güncellendi.
-- Sözlem yazgysy, Uzyn okamak, Maglumat toplumy, Deňleşdirme ekranları hâlâ mock veriyle (Adım 3–7'de gerçek veriye bağlanacak). Mikrofon ve Sazlamalar ekranları backend Settings tablosuna bağlı.
+- Tüm ekranlar gerçek veriye bağlı (mock veri kalmadı; `frontend/src/mock/data.ts` artık kullanılmıyor).
 - Görsel karşılaştırma: `design/` sayfalarını Edge headless ile çekip uygulamayla piksel farkı alıyorduk (`.tools/shots.py` repoda değil; ihtiyaç olursa yeniden yazılır). Fark %0,3–3.
 - Menünün alt kartı tasarımda 960 px'te duruyordu, uygulamada pencere dibine yapışık (bilerek).

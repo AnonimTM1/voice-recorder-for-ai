@@ -1,11 +1,14 @@
-import { Shell } from "../components/Shell";
-import { Button, Card, Badge } from "../components/ui";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Shell, useTick } from "../components/Shell";
+import { Button, Card, Badge, EmptyState } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { useUI } from "../store";
-import { PANEL } from "../mock/data";
+import { api, type PanelStats } from "../lib/api";
+import { onEvent } from "../lib/live";
+import { useSession } from "../lib/session";
 import { useSettings } from "../audio/mic";
 import { noiseGrade } from "./Mikrofon";
-import { db as fdb } from "../lib/fmt";
+import { comma, db as fdb, fmtN } from "../lib/fmt";
 
 const stat: React.CSSProperties = { boxSizing: "border-box", padding: "16px 18px", borderRadius: "var(--r-card)", background: "var(--surface)", border: "1px solid var(--border)", display: "flex", flexDirection: "column", gap: 6 };
 const big: React.CSSProperties = { fontSize: 28, fontWeight: 650, letterSpacing: "-0.02em" };
@@ -34,21 +37,62 @@ function Ring({ pct, size = 180 }: { pct: number; size?: number }) {
 
 function Dot({ c }: { c: string }) { return <span className="dot" style={{ width: 8, height: 8, background: c }} />; }
 
+const WD = ["Duşenbe", "Sişenbe", "Çarşenbe", "Penşenbe", "Anna", "Şenbe", "Ýekşenbe"];
+const MONTHS = ["ýanwar", "fewral", "mart", "aprel", "maý", "iýun", "iýul", "awgust", "sentýabr", "oktýabr", "noýabr", "dekabr"];
+const ordinal = (d: number) => {
+  const last = d % 10 === 0 ? d : d % 10;      // 10/20/30 özlerine görä, galanlar sanyň soňky sifrine görä
+  return `${d}-${[6, 9, 10, 30].includes(last) ? "njy" : "nji"}`;
+};
+const dateLine = () => { const n = new Date(); return `${WD[(n.getDay() + 6) % 7]}, ${ordinal(n.getDate())} ${MONTHS[n.getMonth()]}`; };
+const hm = (sec: number) => { const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return h ? `${h} sag ${m} min` : `${m} min`; };
+const ago = (iso: string | null) => {
+  if (!iso) return "Entek ýazgy ýok";
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  return "Soňky ýazgy: " + (m < 1 ? "indi" : m < 60 ? `${m} minut öň` : m < 1440 ? `${Math.floor(m / 60)} sagat öň` : `${Math.floor(m / 1440)} gün öň`);
+};
+
 export function Panel() {
   const go = useUI((s) => s.go);
   const toast = useUI((s) => s.toast);
-  const bos = useUI((s) => s.variant.bos) === "1";
+  const forceBos = useUI((s) => s.variant.bos) === "1";
   const nf = useSettings((x) => x.s?.noise_floor_db ?? null);
+  const lastMode = useSettings((x) => x.s?.last_mode ?? "sozlem");
   const g = nf == null ? null : noiseGrade(nf);
-  const d = PANEL;
-  const maxBin = Math.max(...d.bins);
-  const maxDay = Math.max(...d.days.map((x) => x[1]));
+  const [d, setD] = useState<PanelStats | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const sess = useSession();
+  useTick(30000);
+  const load = useCallback(() => { api.get<PanelStats>("/api/stats/panel").then((r) => { setD(r); setErr(null); }).catch((e) => setErr((e as Error).message)); }, []);
+  useEffect(() => {
+    load();
+    const off = [onEvent("clip.changed", load), onEvent("clip.removed", load), onEvent("clips.scanned", load), onEvent("long.changed", load), onEvent("settings.changed", load), onEvent("project.changed", load)];
+    return () => off.forEach((f) => f());
+  }, [load]);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const listen = (id: number) => {
+    const a = audio.current ?? (audio.current = new Audio());
+    a.src = `/audio/${id}`;
+    void a.play().then(() => toast(`#${id} diňlenýär`)).catch(() => toast("Ses oýnadylmady", "bad"));
+  };
+  useEffect(() => () => { audio.current?.pause(); }, []);
+
+  const bos = forceBos || (d != null && d.total === 0);
+  const maxBin = Math.max(1, ...(d?.hist ?? [1]));
+  const maxDay = Math.max(1, ...(d?.days.map((x) => x.minutes) ?? [1]));
+  const goalS = (d?.goal_hours ?? 5) * 3600;
+  const labels = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15+"];
+  const sessMin = Math.max(0, Math.round((Date.now() - sess.start) / 60000));
+  const pct = (n: number, t: number) => (t ? comma((100 * n) / t, 1) + "%" : "0%");
+
+  if (err && !d) {
+    return <Shell><main style={{ padding: 32 }}><EmptyState title="Panel ýüklenmedi" text={err}><Button variant="primary" onClick={load}>Täzeden synanyş</Button></EmptyState></main></Shell>;
+  }
   return (
     <Shell>
       <main style={{ boxSizing: "border-box", width: "100%", maxWidth: 1240, padding: "28px 32px 40px", display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>Duşenbe, 30-njy noýabr</span>
+            <span style={{ fontSize: 13, color: "var(--muted)" }}>{dateLine()}</span>
             <h2 style={{ margin: 0, fontSize: 26, fontWeight: 650, letterSpacing: "-0.02em" }}>Şu günki ýagdaý</h2>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
@@ -57,18 +101,18 @@ export function Panel() {
             ) : (
               <button type="button" onClick={() => go("mikrofon")} className="badge none" style={{ height: 26 }}>Otag fon sesi · synag ýok</button>
             )}
-            <span style={{ fontSize: 13, color: "var(--muted)" }}>{bos ? "Taslama täze döredildi" : "Soňky ýazgy: 14 minut öň"}</span>
+            <span style={{ fontSize: 13, color: "var(--muted)" }}>{bos ? "Taslama täze döredildi" : ago(d?.last_at ?? null)}</span>
           </div>
         </div>
 
-        {!bos ? (
+        {d && !bos ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
               <section aria-label="Umumy ösüş" style={{ flex: "1 1 560px", minWidth: 0, padding: 28, borderRadius: "var(--r-hero)", background: "var(--surface)", border: "1px solid var(--border)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 32 }}>
                 <div style={{ position: "relative", width: 180, height: 180, flex: "none" }}>
-                  <Ring pct={48} />
+                  <Ring pct={d.goal_pct} />
                   <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
-                    <span style={{ fontSize: 40, fontWeight: 650, letterSpacing: "-0.03em" }}>48%</span>
+                    <span style={{ fontSize: 40, fontWeight: 650, letterSpacing: "-0.03em" }}>{d.goal_pct}%</span>
                     <span style={{ fontSize: 12, color: "var(--muted)" }}>maksatdan</span>
                   </div>
                 </div>
@@ -76,35 +120,37 @@ export function Panel() {
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <span style={{ fontSize: 13, color: "var(--text-4)" }}>Ýygnalan ses</span>
                     <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 56, fontWeight: 650, letterSpacing: "-0.035em", lineHeight: 1 }}>2,4 sag</span>
-                      <span style={{ fontSize: 24, fontWeight: 500, color: "var(--muted-2)" }}>/ 5 sag</span>
+                      <span style={{ fontSize: 56, fontWeight: 650, letterSpacing: "-0.035em", lineHeight: 1 }}>{comma(d.total_seconds / 3600, 1)} sag</span>
+                      <span style={{ fontSize: 24, fontWeight: 500, color: "var(--muted-2)" }}>/ {d.goal_hours} sag</span>
                     </div>
-                    <span style={{ fontSize: 14, color: "var(--text-4)" }}>Galan 2 sag 36 min · häzirki depgin bilen takmynan 9 gün</span>
+                    <span style={{ fontSize: 14, color: "var(--text-4)" }}>
+                      {d.remaining_seconds > 0 ? `Galan ${hm(d.remaining_seconds)}${d.eta_days ? ` · häzirki depgin bilen takmynan ${d.eta_days} gün` : ""}` : "Maksada ýetildi"}
+                    </span>
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                     <div style={{ display: "flex", height: 8, borderRadius: 4, overflow: "hidden", background: "var(--border)" }}>
-                      <div style={{ width: "32%", background: "var(--text)" }} /><div style={{ width: "16%", background: "var(--muted-2)" }} />
+                      <div style={{ width: Math.min(100, (100 * d.sources.sentences) / goalS) + "%", background: "var(--text)" }} /><div style={{ width: Math.min(100, (100 * d.sources.long) / goalS) + "%", background: "var(--muted-2)" }} />
                     </div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px", fontSize: 13, color: "var(--text-4)" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--text)" }} />Sözlem ýazgysy · 1,6 sag</span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--muted-2)" }} />Uzyn okamak · 0,8 sag</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--text)" }} />Sözlem ýazgysy · {comma(d.sources.sentences / 3600, 1)} sag</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: "var(--muted-2)" }} />Uzyn okamak · {comma(d.sources.long / 3600, 1)} sag</span>
                     </div>
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-                    <Button variant="primary" size="xl" style={{ height: 46, padding: "0 20px", fontSize: 15 }} onClick={() => go("sozlem")}>
+                    <Button variant="primary" size="xl" style={{ height: 46, padding: "0 20px", fontSize: 15 }} onClick={() => go(lastMode === "uzyn" ? "uzyn" : "sozlem")}>
                       <span className="dot" style={{ width: 10, height: 10, background: "var(--rec-dot)" }} />Ýazga dowam et
                     </Button>
-                    <Button variant="outline" style={{ height: 46, padding: "0 18px", fontSize: 15, borderColor: "var(--border-3)" }} onClick={() => go("uzyn")}>Uzyn okamaga geç</Button>
+                    <Button variant="outline" style={{ height: 46, padding: "0 18px", fontSize: 15, borderColor: "var(--border-3)" }} onClick={() => go(lastMode === "uzyn" ? "sozlem" : "uzyn")}>{lastMode === "uzyn" ? "Sözlem ýazgysyna geç" : "Uzyn okamaga geç"}</Button>
                   </div>
                 </div>
               </section>
               <div style={{ flex: "1 1 400px", minWidth: 0, display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12 }}>
-                <Stat label="Jemi klip" value="1 732" sub="+141 şu gün" />
-                <Stat label="Kabul edilen" value="1 604" sub="92,6%" dot="var(--good)" subColor="var(--good-soft)" />
-                <Stat label="Duýduryşly" value="96" sub="5,5% · gözden geçir" dot="var(--warn)" subColor="var(--warn)" />
-                <Stat label="Ret edilen" value="32" sub="1,8%" dot="var(--rec)" subColor="var(--rec-soft-2)" />
-                <Stat label="Ortaça klip uzynlygy" value="5,1 sek" sub="Mediana 4,6 sek" />
-                <Stat label="Şu günki seans" value="38 min" sub="12 min ses · 141 klip" />
+                <Stat label="Jemi klip" value={fmtN(d.total)} sub={`+${d.today.clips} şu gün`} />
+                <Stat label="Kabul edilen" value={fmtN(d.counts.ok)} sub={pct(d.counts.ok, d.total)} dot="var(--good)" subColor="var(--good-soft)" />
+                <Stat label="Duýduryşly" value={fmtN(d.counts.warn)} sub={`${pct(d.counts.warn, d.total)} · gözden geçir`} dot="var(--warn)" subColor="var(--warn)" />
+                <Stat label="Ret edilen" value={fmtN(d.counts.bad)} sub={pct(d.counts.bad, d.total)} dot="var(--rec)" subColor="var(--rec-soft-2)" />
+                <Stat label="Ortaça klip uzynlygy" value={`${comma(d.avg)} sek`} sub={`Mediana ${comma(d.median)} sek`} />
+                <Stat label="Şu günki seans" value={`${sessMin} min`} sub={`${Math.round(d.today.seconds / 60)} min ses · ${d.today.clips} klip`} />
               </div>
             </div>
 
@@ -113,13 +159,13 @@ export function Panel() {
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                     <h3 className="h-card">Klip uzynlygynyň paýlanyşy</h3>
-                    <span className="sub">Sekunt boýunça · 1 732 klip</span>
+                    <span className="sub">Sekunt boýunça · {fmtN(d.total)} klip</span>
                   </div>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 26, padding: "0 10px", borderRadius: 999, background: "var(--good-bg)", border: "1px solid rgba(61,214,140,0.28)", fontSize: 12, fontWeight: 500, color: "var(--good-soft)" }}>Amatly aralyk · 1–15 sek</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 26, padding: "0 10px", borderRadius: 999, background: "var(--good-bg)", border: "1px solid rgba(61,214,140,0.28)", fontSize: 12, fontWeight: 500, color: "var(--good-soft)" }}>Amatly aralyk · {comma(d.min_s, 0)}–{comma(d.max_s, 0)} sek</span>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(16, minmax(0, 1fr))", height: 190, borderBottom: "1px solid var(--border-3)" }}>
-                  {d.bins.map((v, i) => {
-                    const ok = i >= 1 && i <= 14;
+                  {d.hist.map((v, i) => {
+                    const ok = i >= d.min_s && i < d.max_s;
                     return (
                       <div key={i} style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 6, background: ok ? "rgba(61,214,140,0.07)" : "transparent" }}>
                         <span className="mono" style={{ fontSize: 10, color: ok ? "var(--text-4)" : "var(--muted-2)" }}>{v}</span>
@@ -129,12 +175,12 @@ export function Panel() {
                   })}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(16, minmax(0, 1fr))", marginTop: -8 }}>
-                  {d.labels.map((l) => <span key={l} className="mono" style={{ textAlign: "center", fontSize: 11, color: "var(--muted)" }}>{l}</span>)}
+                  {labels.map((l) => <span key={l} className="mono" style={{ textAlign: "center", fontSize: 11, color: "var(--muted)" }}>{l}</span>)}
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 20px", fontSize: 13, color: "var(--text-4)" }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Dot c="var(--good)" />1 702 klip (98,3%) amatly aralykda</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Dot c="var(--warn)" />18 gysga (&lt; 1 sek)</span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Dot c="var(--warn)" />12 uzyn (&gt; 15 sek)</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Dot c="var(--good)" />{fmtN(d.in_range)} klip ({pct(d.in_range, d.total)}) amatly aralykda</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Dot c="var(--warn)" />{d.short} gysga (&lt; {comma(d.min_s, 0)} sek)</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}><Dot c="var(--warn)" />{d.long_count} uzyn (&gt; {comma(d.max_s, 0)} sek)</span>
                 </div>
               </section>
 
@@ -144,20 +190,20 @@ export function Panel() {
                     <h3 className="h-card">Soňky 7 gün</h3>
                     <span className="sub">Ýazylan ses, minut</span>
                   </div>
-                  <span style={{ fontSize: 20, fontWeight: 650, letterSpacing: "-0.01em" }}>1 sag 42 min</span>
+                  <span style={{ fontSize: 20, fontWeight: 650, letterSpacing: "-0.01em" }}>{hm(d.week_minutes * 60)}</span>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 10, height: 190, borderBottom: "1px solid var(--border-3)" }}>
-                  {d.days.map(([n, m], i) => (
-                    <div key={n} style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 6 }}>
-                      <span className="mono" style={{ fontSize: 11, color: i === 6 ? "var(--text)" : "var(--muted)" }}>{m}</span>
-                      <div style={{ width: "60%", height: m ? Math.round((m / maxDay) * 140) : 3, borderRadius: "4px 4px 0 0", background: i === 6 ? "var(--text)" : "#4e545c" }} />
+                  {d.days.map((x, i) => (
+                    <div key={x.date} style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", gap: 6 }}>
+                      <span className="mono" style={{ fontSize: 11, color: i === 6 ? "var(--text)" : "var(--muted)" }}>{Math.round(x.minutes)}</span>
+                      <div style={{ width: "60%", height: x.minutes ? Math.max(3, Math.round((x.minutes / maxDay) * 140)) : 3, borderRadius: "4px 4px 0 0", background: i === 6 ? "var(--text)" : "#4e545c" }} />
                     </div>
                   ))}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 10, marginTop: -8 }}>
-                  {d.days.map(([n], i) => <span key={n} style={{ textAlign: "center", fontSize: 12, fontWeight: 500, color: i === 6 ? "var(--text)" : "var(--muted)" }}>{n}</span>)}
+                  {d.days.map((x, i) => <span key={x.date} style={{ textAlign: "center", fontSize: 12, fontWeight: 500, color: i === 6 ? "var(--text)" : "var(--muted)" }}>{x.label}</span>)}
                 </div>
-                <span style={{ fontSize: 13, color: "var(--text-4)" }}>Iň köp: Şenbe, 26 min · Ortaça 15 min / gün</span>
+                <span style={{ fontSize: 13, color: "var(--text-4)" }}>{d.best_day ? `Iň köp: ${WD[(new Date(d.best_day.date).getDay() + 6) % 7]}, ${Math.round(d.best_day.minutes)} min · Ortaça ${Math.round(d.avg_day_minutes)} min / gün` : "Soňky 7 günde ýazgy ýok"}</span>
               </section>
             </div>
 
@@ -165,28 +211,29 @@ export function Panel() {
               <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, paddingBottom: 12 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                   <h3 className="h-card">Gözden geçirilmeli</h3>
-                  <span style={{ height: 22, padding: "0 8px", borderRadius: 999, background: "rgba(245,192,74,0.12)", color: "var(--warn)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center" }}>96</span>
+                  <span style={{ height: 22, padding: "0 8px", borderRadius: 999, background: "rgba(245,192,74,0.12)", color: "var(--warn)", fontSize: 12, fontWeight: 600, display: "inline-flex", alignItems: "center" }}>{d.counts.warn + d.counts.bad}</span>
                 </div>
                 <a href="#/toplum?durum=warn" style={{ fontSize: 13, fontWeight: 500, textDecoration: "none", color: "var(--text-3)" }}>Hemmesini aç →</a>
               </div>
+              {d.review.length === 0 ? <div style={{ padding: "12px 0 14px", borderTop: "1px solid #202327", fontSize: 13, color: "var(--muted)" }}>Gözden geçirilmeli klip ýok.</div> : null}
               {d.review.map((r) => (
                 <div key={r.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 16px", padding: "12px 0", borderTop: "1px solid #202327" }}>
                   <span className="mono" style={{ fontSize: 12, color: "var(--muted)", width: 56 }}>#{r.id}</span>
-                  <span style={{ flex: "1 1 260px", minWidth: 0, fontSize: 14, color: "var(--text-2)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.text}</span>
-                  <Badge kind="warn" small>{r.reason}</Badge>
-                  <span className="mono" style={{ fontSize: 12, color: "var(--text-4)", width: 56, textAlign: "right" }}>{r.dur} sek</span>
-                  <button type="button" className="icon-btn" aria-label={`#${r.id} klipini diňle`} onClick={() => toast(`#${r.id} diňlenýär`)}><Icon name="play" size={12} /></button>
+                  <span style={{ flex: "1 1 260px", minWidth: 0, fontSize: 14, color: "var(--text-2)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.text || "Tekstsiz"}</span>
+                  <Badge kind={r.status === "bad" ? "bad" : "warn"} small>{r.reason || (r.status === "bad" ? "Ret edildi" : "Duýduryş")}</Badge>
+                  <span className="mono" style={{ fontSize: 12, color: "var(--text-4)", width: 56, textAlign: "right" }}>{comma(r.duration)} sek</span>
+                  <button type="button" className="icon-btn" aria-label={`#${r.id} klipini diňle`} onClick={() => listen(r.id)}><Icon name="play" size={12} /></button>
                 </div>
               ))}
             </Card>
           </div>
-        ) : (
+        ) : bos ? (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <section aria-label="Başlangyç" style={{ padding: 40, borderRadius: "var(--r-hero)", background: "var(--surface)", border: "1px solid var(--border)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 48 }}>
               <div style={{ position: "relative", width: 180, height: 180, flex: "none" }}>
                 <Ring pct={0} />
                 <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
-                  <span style={{ fontSize: 30, fontWeight: 650, letterSpacing: "-0.02em" }}>0 / 5 sag</span>
+                  <span style={{ fontSize: 30, fontWeight: 650, letterSpacing: "-0.02em" }}>0 / {d?.goal_hours ?? 5} sag</span>
                   <span style={{ fontSize: 12, color: "var(--muted)" }}>maksat</span>
                 </div>
               </div>
@@ -218,7 +265,7 @@ export function Panel() {
               ))}
             </div>
           </div>
-        )}
+        ) : <div className="sub" style={{ padding: 32 }}>Ýüklenýär…</div>}
       </main>
     </Shell>
   );
