@@ -466,8 +466,9 @@ def restore_clip(cid: int):
 
 class BulkBody(BaseModel):
     ids: list[int]
-    action: str           # delete | restore | status | reanalyze
+    action: str           # delete | restore | status | reanalyze | normalize | denoise
     status: Optional[str] = None
+    options: Optional[dict] = None
 
 
 @router.post("/api/clips/bulk")
@@ -493,6 +494,14 @@ def bulk(body: BulkBody):
                 elif body.action == "normalize":
                     s.commit()
                     A.normalize_file(proj / "clips" / c.filename)
+                    service.sync_wav(proj / "clips" / c.filename, force=True)
+                elif body.action == "denoise":
+                    s.commit()
+                    o = body.options or {}
+                    try:
+                        A.denoise_file(proj / "clips" / c.filename, o.get("strength", "light"), bool(o.get("highpass", True)), int(o.get("hum_hz", 0)))
+                    except ValueError as e:
+                        raise HTTPException(400, str(e))
                     service.sync_wav(proj / "clips" / c.filename, force=True)
                 elif body.action == "reanalyze":
                     s.commit()
@@ -554,5 +563,71 @@ def revert_trim(cid: int):
     A.backup_original(wav, "pre-revert")
     shutil.copy2(orig, wav)
     service.sync_wav(wav, force=True)
+    with manager.session() as s:
+        return clip_dict(_get(s, cid))
+
+
+# ---------------------------------------------------------------- gürültü azaltmak (arassalamak)
+class DenoiseBody(BaseModel):
+    strength: str = "light"     # light | medium
+    highpass: bool = True       # 75 Hz ýokary geçiriji
+    hum_hz: int = 0             # 0 | 50 | 60
+
+
+def _preview_path(proj: Path, c: Clip, b: "DenoiseBody") -> Path:
+    d = proj / ".cache" / "denoise"
+    d.mkdir(parents=True, exist_ok=True)
+    return d / f"{c.id}_{int(c.mtime)}_{c.size}_{b.strength}_{int(b.highpass)}_{b.hum_hz}.wav"
+
+
+@router.post("/api/clips/{cid}/denoise-preview")
+def denoise_preview(cid: int, body: DenoiseBody):
+    """Arassalanan nusgany diňe diňlemek üçin taýýarlaýar (klip üýtgemeýär). A/B: /audio/{id} bilen deňeşdir."""
+    import soundfile as sf
+    proj = _proj()
+    with manager.session() as s:
+        c = _get(s, cid)
+        name, mt, sz = c.filename, c.mtime, c.size
+        out = _preview_path(proj, c, body)
+    data, sr = sf.read(str(proj / "clips" / name), dtype="float32", always_2d=True)
+    try:
+        if not out.exists():
+            for old in out.parent.glob(f"{cid}_*.wav"):
+                if f"_{int(mt)}_{sz}_" not in old.name:
+                    old.unlink(missing_ok=True)
+            res = A.denoise(data, sr, body.strength, body.highpass, body.hum_hz)
+            sf.write(str(out), res, sr, subtype="PCM_16")
+        else:
+            res, _ = sf.read(str(out), dtype="float32", always_2d=True)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    before = Q.frame_noise_db(data.mean(axis=1), sr)
+    after = Q.frame_noise_db(res.mean(axis=1), sr)
+    return {"url": f"/api/clips/{cid}/denoise-preview.wav?strength={body.strength}&highpass={int(body.highpass)}&hum_hz={body.hum_hz}&v={int(mt)}",
+            "noise_before_db": round(before, 1), "noise_after_db": round(after, 1)}
+
+
+@router.get("/api/clips/{cid}/denoise-preview.wav")
+def denoise_preview_file(cid: int, request: Request, strength: str = "light", highpass: int = 1, hum_hz: int = 0, v: int = 0):
+    proj = _proj()
+    with manager.session() as s:
+        c = _get(s, cid)
+        p = _preview_path(proj, c, DenoiseBody(strength=strength, highpass=bool(highpass), hum_hz=hum_hz))
+    if not p.exists():
+        raise HTTPException(404, "Ilki denoise-preview çagyryň")
+    return wav_response(p, request)
+
+
+@router.post("/api/clips/{cid}/denoise")
+def denoise_clip(cid: int, body: DenoiseBody):
+    """Klipi arassalaýar. Öňki nusga .orig/<ad>__pre-denoise_*.wav; «Asyl nusga» (revert-trim) iň ilkinji nusga getirýär."""
+    proj = _proj()
+    with manager.session() as s:
+        name = _get(s, cid).filename
+    try:
+        A.denoise_file(proj / "clips" / name, body.strength, body.highpass, body.hum_hz)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    service.sync_wav(proj / "clips" / name, force=True)
     with manager.session() as s:
         return clip_dict(_get(s, cid))

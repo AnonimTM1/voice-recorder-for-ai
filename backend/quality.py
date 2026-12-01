@@ -118,7 +118,7 @@ def analyze_file(path: Path, min_s: float = 1.0, max_s: float = 15.0, noise_ref:
         noise = float(np.percentile(fdb, 10))
         if noise_ref is not None:
             rm, rsr = noise_ref if isinstance(noise_ref, tuple) else read_mono(Path(noise_ref))[1:]
-            noise = frame_noise_db(rm, rsr)
+            noise = min(noise, frame_noise_db(rm, rsr))   # kesilen/arassalanan klipde hem özi hem asyl nusga hasaba alynýar
     else:
         lead = tail = duration
         noise = _db(rms)

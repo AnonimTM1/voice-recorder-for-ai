@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Shell, useTick } from "../components/Shell";
 import { Icon } from "../components/Icon";
-import { Button, StatusBadge, Waveform, type ClipStatus } from "../components/ui";
+import { Button, Segmented, StatusBadge, Switch, Waveform, type ClipStatus } from "../components/ui";
 import { comma, db as fdb } from "../lib/fmt";
 import { useUI } from "../store";
 import { api } from "../lib/api";
@@ -47,6 +47,11 @@ export function VeriSeti() {
   const [wavePlaying, setWavePlaying] = useState(false);
   const [exportKind, setExportKind] = useState<ExportKind | null>(null);
   const wave_ref = useRef<TrimHandle>(null);
+  const [dn, setDn] = useState<{ strength: "light" | "medium"; highpass: boolean; hum: 0 | 50 | 60 }>({ strength: "light", highpass: true, hum: 0 });
+  const [dnPrev, setDnPrev] = useState<{ url: string; before: number; after: number } | null>(null);
+  const [dnBusy, setDnBusy] = useState(false);
+  const [dnPlay, setDnPlay] = useState<null | "orig" | "clean">(null);
+  const abAudio = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => { if (!bos) void refetch(); }, [bos, refetch]);
   useEffect(() => {
@@ -76,9 +81,9 @@ export function VeriSeti() {
     c: c.clip_events > 0 && p > 0.94 ? "var(--rec)" : cur?.id === c.id ? "var(--text)" : "var(--muted-2)",
   }));
 
-  const bulk = async (action: string, status?: string, msg?: string) => {
+  const bulk = async (action: string, status?: string, msg?: string, options?: object) => {
     try {
-      const r = await api.post<{ done: number; errors: unknown[] }>("/api/clips/bulk", { ids: ids(), action, status });
+      const r = await api.post<{ done: number; errors: unknown[] }>("/api/clips/bulk", { ids: ids(), action, status, options });
       toast(`${msg ?? "Tamam"} · ${r.done} klip`, r.errors.length ? "warn" : "good");
       if (action === "delete") setChecked({});
       void refetch();
@@ -139,6 +144,49 @@ export function VeriSeti() {
     try { await api.post(`/api/clips/${cur.id}/revert-trim`); toast("Asyl nusga dikeldildi", "good"); void refetch(); }
     catch (e) { toast((e as Error).message, "bad"); }
   };
+
+  const stopAb = () => { abAudio.current?.pause(); abAudio.current = null; setDnPlay(null); };
+  const playAb = (which: "orig" | "clean") => {
+    if (!cur) return;
+    if (dnPlay === which) { stopAb(); return; }
+    stopAb();
+    wave_ref.current?.stop();
+    const url = which === "orig" ? `/audio/${cur.id}?v=${Math.round(cur.mtime)}` : dnPrev!.url;
+    const a = new Audio(url);
+    a.onended = () => setDnPlay(null);
+    abAudio.current = a;
+    void a.play();
+    setDnPlay(which);
+  };
+  useEffect(() => { stopAb(); setDnPrev(null); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [cur?.id, cur?.mtime]);
+  useEffect(() => { setDnPrev(null); stopAb(); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [dn.strength, dn.highpass, dn.hum]);
+  const dnBody = () => ({ strength: dn.strength, highpass: dn.highpass, hum_hz: dn.hum });
+  const previewDenoise = async () => {
+    if (!cur) return;
+    setDnBusy(true);
+    try {
+      const r = await api.post<{ url: string; noise_before_db: number; noise_after_db: number }>(`/api/clips/${cur.id}/denoise-preview`, dnBody());
+      setDnPrev({ url: r.url, before: r.noise_before_db, after: r.noise_after_db });
+    } catch (e) { toast((e as Error).message, "bad"); }
+    setDnBusy(false);
+  };
+  const applyDenoise = async () => {
+    if (!cur) return;
+    setDnBusy(true);
+    try {
+      await api.post(`/api/clips/${cur.id}/denoise`, dnBody());
+      toast("Gürültü azaldyldy · öňki nusga .orig/ içinde saklandy", "good");
+      setDnPrev(null);
+      void refetch();
+    } catch (e) { toast((e as Error).message, "bad"); }
+    setDnBusy(false);
+  };
+  const bulkDenoise = () =>
+    openModal({
+      title: `${ids().length} klipde gürültüni azaltmak`,
+      body: `Hafif güýç, 75 Hz süzgüç bilen. Her klipiň öňki nusgasy clips/.orig/ içinde saklanýar. Netijäni bir klipde A/B diňläp barlamagy maslahat berýäris.`,
+      actions: (<><Button variant="outline" onClick={closeModal}>Ýatyr</Button><Button variant="primary" onClick={() => { closeModal(); void bulk("denoise", undefined, "Gürültü azaldyldy", { strength: "light", highpass: true, hum_hz: 0 }); }}>Ulan</Button></>),
+    });
 
   const curDur = cur ? cur.duration : 0;
   const words = cur?.text ? cur.text.trim().split(/\s+/).length : 0;
@@ -240,6 +288,7 @@ export function VeriSeti() {
                 </div>
               ) : null}
               <Button variant="outline" size="sm" onClick={() => void bulk("normalize", undefined, "Täzeden normalizasiýa edildi (asyl .orig/-de)")}>Täzeden normalizasiýa et</Button>
+              <Button variant="outline" size="sm" onClick={bulkDenoise}>Gürültüni azalt</Button>
               <Button variant="danger" size="sm" onClick={() => confirmDelete(ids())}>Poz</Button>
               <span style={{ flex: 1 }} />
               <Button variant="ghost" size="sm" onClick={() => setChecked({})}>Saýlawy aýyr</Button>
@@ -317,6 +366,31 @@ export function VeriSeti() {
                   <Button variant="outline" size="sm" disabled={!trimmed} onClick={() => void applyTrim()}><Icon name="scissors" size={13} stroke={2} />Kes</Button>
                   <Button variant="ghost" size="sm" disabled={!trimmed} onClick={() => wave_ref.current?.reset()}>Tutawaçlary dikelt</Button>
                   <Button variant="ghost" size="sm" disabled={!cur.has_orig} onClick={() => void revertTrim()}>Asyl nusga</Button>
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10, paddingTop: 10, borderTop: "1px solid var(--border)" }}>
+                  <span className="sub">Gürültüni azalt <span style={{ color: "var(--muted-2)" }}>· asyl .orig/ içinde saklanýar</span></span>
+                  <Segmented label="Gürültü güýji" value={dn.strength} onChange={(v) => setDn((d) => ({ ...d, strength: v }))} options={[{ value: "light", label: "Hafif" }, { value: "medium", label: "Orta" }]} />
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+                    <span style={{ fontSize: 13 }}>75 Hz süzgüç <span className="sub">(fan / yrgyldy)</span></span>
+                    <Switch on={dn.highpass} onChange={(v) => setDn((d) => ({ ...d, highpass: v }))} label="75 Hz süzgüç" />
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                    <span style={{ fontSize: 13 }}>Şebeke uğultusy</span>
+                    <Segmented label="Uğultu çentigi" value={String(dn.hum)} onChange={(v) => setDn((d) => ({ ...d, hum: Number(v) as 0 | 50 | 60 }))} options={[{ value: "0", label: "Ýok" }, { value: "50", label: "50 Hz" }, { value: "60", label: "60 Hz" }]} />
+                  </div>
+                  {dnPrev ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                      <div style={{ display: "flex", gap: 8 }}>
+                        <Button variant={dnPlay === "orig" ? "primary" : "outline"} size="sm" style={{ flex: 1 }} onClick={() => playAb("orig")}><Icon name={dnPlay === "orig" ? "pause" : "play"} size={12} />Asyl</Button>
+                        <Button variant={dnPlay === "clean" ? "primary" : "outline"} size="sm" style={{ flex: 1 }} onClick={() => playAb("clean")}><Icon name={dnPlay === "clean" ? "pause" : "play"} size={12} />Arassalanan</Button>
+                      </div>
+                      <span className="mono" style={{ fontSize: 11, color: "var(--text-4)" }}>Fon sesi: {fdb(dnPrev.before, 0)} → {fdb(dnPrev.after, 0)} dB</span>
+                    </div>
+                  ) : null}
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <Button variant="outline" size="sm" disabled={dnBusy} onClick={() => void previewDenoise()}>{dnBusy && !dnPrev ? "Taýýarlanýar…" : dnPrev ? "Täzeden barla" : "Barla (A/B)"}</Button>
+                    <Button variant="primary" size="sm" disabled={dnBusy || !dnPrev} onClick={() => void applyDenoise()}>Ulan</Button>
+                  </div>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 8 }}>

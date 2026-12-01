@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import { onEvent } from "../lib/live";
 import { comma, fmtN } from "../lib/fmt";
-import { Button, Switch } from "./ui";
+import { Button, Segmented, Switch } from "./ui";
 import { Icon } from "./Icon";
 
 export type ExportKind = "piper" | "stt" | "stats";
@@ -23,6 +23,7 @@ interface Progress { stage: string; pct: number; done: number; total: number; st
 export function ExportDialog({ kind, onClose, onToast }: { kind: ExportKind; onClose: () => void; onToast: (t: string, k?: "good" | "warn" | "bad") => void }) {
   const [includeWarn, setIncludeWarn] = useState(false);
   const [val, setVal] = useState(10);
+  const [dn, setDn] = useState<"none" | "light" | "medium">("none");
   const [preview, setPreview] = useState<{ selected: number; duration: number; total: number } | null>(null);
   const [job, setJob] = useState<string | null>(null);
   const [prog, setProg] = useState<Progress | null>(null);
@@ -45,7 +46,7 @@ export function ExportDialog({ kind, onClose, onToast }: { kind: ExportKind; onC
 
   const start = async () => {
     setError(null); setResult(null); setProg({ stage: "Başlaýar", pct: 0, done: 0, total: 0, status: "running" });
-    try { const j = await api.post<{ id: string }>("/api/export", { kind, include_warn: includeWarn, val_percent: val }); setJob(j.id); }
+    try { const j = await api.post<{ id: string }>("/api/export", { kind, include_warn: includeWarn, val_percent: val, denoise: dn === "none" ? null : dn }); setJob(j.id); }
     catch (e) { setError((e as Error).message); setProg(null); }
   };
   const openDir = async () => { try { await api.post("/api/open-folder", { path: result!.dir }); } catch (e) { onToast((e as Error).message, "bad"); } };
@@ -68,6 +69,10 @@ export function ExportDialog({ kind, onClose, onToast }: { kind: ExportKind; onC
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                   <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 14 }}>Duýduryşly kliplary hem goş</span><span className="sub">Ret edilen we tekstsiz kliplar hiç haçan goşulmaýar</span></div>
                   <Switch large on={includeWarn} onChange={setIncludeWarn} label="Duýduryşly kliplary hem goş" />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 2 }}><span style={{ fontSize: 14 }}>Gürültüni azalt</span><span className="sub">Diňe eksport nusgasyna; clips/ içindäki klipler üýtgemeýär</span></div>
+                  <Segmented label="Gürültüni azalt" value={dn} onChange={setDn} options={[{ value: "none", label: "Ýok" }, { value: "light", label: "Hafif" }, { value: "medium", label: "Orta" }]} />
                 </div>
                 {kind === "stt" ? (
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>

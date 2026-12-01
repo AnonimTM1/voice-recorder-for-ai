@@ -145,3 +145,10 @@ Doğrulama: Adım 6'daki kayıtla çalıştır; rastgele 10 segmenti dinleyip c�
 - Tüm ekranlar gerçek veriye bağlı (mock veri kalmadı; `frontend/src/mock/data.ts` artık kullanılmıyor).
 - Görsel karşılaştırma: `design/` sayfalarını Edge headless ile çekip uygulamayla piksel farkı alıyorduk (`.tools/shots.py` repoda değil; ihtiyaç olursa yeniden yazılır). Fark %0,3–3.
 - Menünün alt kartı tasarımda 960 px'te duruyordu, uygulamada pencere dibine yapışık (bilerek).
+
+
+## Gürültü azaltmak (Temizle) — sonradan eklendi
+- Kayıt anında işlem YOK (ham PCM kuralı). Veri Seti detay panelinde: güç (Hafif/Orta), 75 Hz yüksek geçiren süzgeç, 50/60 Hz uğultu çentiği; «Barla (A/B)» orijinal ve arıtılmış sesi dinletir ve fon sesi öncesi/sonrası dB gösterir; «Ulan» klibi arıtır (önceki hâl `clips/.orig/<ad>__pre-denoise_*.wav`; «Asyl nusga» en eski orijinale döner). Toplu seçimde «Gürültüni azalt» (Hafif, 75 Hz). Dışa aktarma diyaloğunda «Gürültüni azalt» (Ýok/Hafif/Orta; yalnızca çıktı kopyası, `clips/` değişmez).
+- Algoritma: `backend/audioops.py` `denoise()` — scipy Butterworth high-pass + notch, `noisereduce` (stationary spectral gating, gürültü profili klibin en sessiz %20'sinden), konuşma RMS'i korunur, peak ≤ 0,99. Kalite analizi fon sesini `min(dosya, .orig)` ile ölçer.
+- Testler: `backend/tests/test_denoise.py` (sunucusuz; sentetik sinyalde SNR +9…10 dB, konuşma seviyesi ±0,3 dB), `live_denoise.py` (sunucu), `ui_denoise.py` (sunucu + Vite). ÖNEMLİ: bunlar sentetik gürültüyle; gerçek DJI Mic Mini kaydında A/B dinleyip «Hafif» ile başla. Klipping temizlenemez (kaynakta gain'i düşür).
+- Bağımlılıklar: `noisereduce`, `scipy` (requirements.txt'e eklendi; evde `pip install -r backend/requirements.txt`).

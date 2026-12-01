@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "re
 import WaveSurfer from "wavesurfer.js";
 import RegionsPlugin from "wavesurfer.js/dist/plugins/regions.esm.js";
 
-export interface TrimHandle { toggle: () => void; reset: () => void }
+export interface TrimHandle { toggle: () => void; reset: () => void; stop: () => void }
 export interface Range { start: number; end: number }
 
 /** Shadow DOM içindäki region tutawaçlaryny tasarymdaky ýaly (ak, ensiz çyzyk + tutawaç) bezeýär. */
@@ -57,6 +57,7 @@ export const TrimWave = forwardRef<TrimHandle, {
       if (!w) return;
       if (w.isPlaying()) w.pause(); else if (region.current) region.current.play(true); else void w.play();
     },
+    stop: () => { ws.current?.pause(); },
     reset: () => {
       const d = ws.current?.getDuration() ?? duration;
       region.current?.setOptions({ start: 0, end: d });

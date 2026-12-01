@@ -79,10 +79,12 @@ def trim_file(wav: Path, start_s: float, end_s: float) -> tuple[float, float]:
     return a / sr, (len(data) - b) / sr
 
 
-def export_wav(src: Path, dst: Path, out_sr: int, target: float = TARGET_LUFS) -> float:
+def export_wav(src: Path, dst: Path, out_sr: int, target: float = TARGET_LUFS, denoise_level: Optional[str] = None) -> float:
     """Eksport üçin: mono -> resample (soxr VHQ) -> loudness normalize -> 16-bit PCM. Peak (dBFS) gaýtarýar."""
     import soxr
     data, sr = sf.read(str(src), dtype="float32", always_2d=True)
+    if denoise_level:
+        data = denoise(data, sr, denoise_level)
     mono = data.mean(axis=1)
     if sr != out_sr:
         mono = soxr.resample(mono, sr, out_sr, quality="VHQ").astype(np.float32)
@@ -90,3 +92,72 @@ def export_wav(src: Path, dst: Path, out_sr: int, target: float = TARGET_LUFS) -
     mono = np.clip(mono * (10 ** (g / 20)), -1.0, 1.0)
     sf.write(str(dst), mono, out_sr, subtype="PCM_16")
     return _peak_db(mono)
+
+
+# ---------------------------------------------------------------- gürültü azaltmak (islege bagly, asyl .orig/-de saklanýar)
+DENOISE_LEVELS = {
+    # prop_decrease: gürültüniň näçe bölegi aýrylýar; n_std: çäk (köp bolsa gaty). Hafif = az artefakt, TTS üçin amatly.
+    "light": {"prop_decrease": 0.6, "n_std_thresh_stationary": 1.5},
+    "medium": {"prop_decrease": 0.85, "n_std_thresh_stationary": 2.0},
+}
+
+
+def _noise_profile(x: np.ndarray, sr: int) -> Optional[np.ndarray]:
+    """Iň ümsüm ~20% bloklary (gürültü nusgasy). Ýeterlik bolmasa None -> kitaphana özi bahalaýar."""
+    blk = 512
+    nb = len(x) // blk
+    if nb < 8:
+        return None
+    seg = x[: nb * blk].reshape(nb, blk)
+    e = (seg ** 2).mean(axis=1)
+    pick = np.argsort(e)[: max(1, int(nb * 0.2))]
+    out = seg[np.sort(pick)].reshape(-1)
+    return out if len(out) >= int(0.15 * sr) else None
+
+
+def denoise(data: np.ndarray, sr: int, strength: str = "light", highpass: bool = True, hum_hz: int = 0) -> np.ndarray:
+    """Hafif arassalamak: (1) 75 Hz ýokary geçiriji (uğultu/fan), (2) islege görä 50/60 Hz çentik, (3) stasionar spektral gate.
+    Güýç (RMS) saklanýar, peak 0,99-dan geçmez. data: (n, ch) float32."""
+    import noisereduce as nr
+    from scipy import signal
+
+    if strength not in DENOISE_LEVELS:
+        raise ValueError("Näbelli güýç: light | medium")
+    out = np.empty_like(data, dtype=np.float32)
+    for ch in range(data.shape[1]):
+        x = data[:, ch].astype(np.float64)
+        y = x.copy()
+        if highpass:
+            y = signal.sosfiltfilt(signal.butter(4, 75, "highpass", fs=sr, output="sos"), y)
+        if hum_hz in (50, 60):
+            for k in (1, 2, 3):
+                f0 = hum_hz * k
+                if f0 < sr / 2 - 50:
+                    b, a = signal.iirnotch(f0, 30.0, fs=sr)
+                    y = signal.filtfilt(b, a, y)
+        prof = _noise_profile(y, sr)
+        y = nr.reduce_noise(y=y.astype(np.float32), sr=sr, stationary=True, y_noise=prof, **DENOISE_LEVELS[strength]).astype(np.float64)
+        # gürlemegiň güýji (işjeň kadrlaryň RMS-i) öňküsi ýaly galsyn
+        blk = 1024
+        nb = len(x) // blk
+        if nb >= 4:
+            ex = (x[: nb * blk].reshape(nb, blk) ** 2).mean(axis=1)
+            ey = (y[: nb * blk].reshape(nb, blk) ** 2).mean(axis=1)
+            act = ex >= np.median(ex)
+            if act.any() and ey[act].mean() > 1e-12:
+                g = float(np.sqrt(ex[act].mean() / ey[act].mean()))
+                y *= min(1.3, max(0.9, g))
+        pk = float(np.abs(y).max())
+        if pk > 0.99:
+            y *= 0.99 / pk
+        out[:, ch] = y.astype(np.float32)
+    return out
+
+
+def denoise_file(wav: Path, strength: str = "light", highpass: bool = True, hum_hz: int = 0) -> None:
+    """Klipi ýerinde arassalaýar; öňki nusga .orig/ içinde (pre-denoise)."""
+    info = sf.info(str(wav))
+    data, sr = sf.read(str(wav), dtype="float32", always_2d=True)
+    res = denoise(data, sr, strength, highpass, hum_hz)
+    backup_original(wav, "pre-denoise")
+    write_like(wav, res, sr, info.subtype)

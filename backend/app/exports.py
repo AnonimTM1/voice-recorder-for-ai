@@ -35,6 +35,7 @@ class ExportBody(BaseModel):
     kind: str                    # piper | stt | stats
     include_warn: bool = False   # Duýduryşly klipleri hem goş
     val_percent: int = 10        # STT: val bölegi (%)
+    denoise: Optional[str] = None  # None | light | medium (eksport nusgasynda gürültü azaltmak)
 
 
 def _selected(include_warn: bool) -> list[Clip]:
@@ -92,7 +93,7 @@ def _run(job: dict, body: ExportBody) -> None:
             _emit(job, stage="Sesler öwrülýär", pct=0, status="running")
             peaks = []
             for i, c in enumerate(clips, 1):
-                peaks.append(A.export_wav(proj / "clips" / c.filename, wavs / c.filename, sr))
+                peaks.append(A.export_wav(proj / "clips" / c.filename, wavs / c.filename, sr, denoise_level=body.denoise))
                 job["done"] = i
                 _emit(job, pct=round(i / len(clips) * 92, 1))
             _emit(job, stage="Metadata ýazylýar")
@@ -110,7 +111,7 @@ def _run(job: dict, body: ExportBody) -> None:
                 _csv_write(out / "train.csv", rows_t, ",", ["path", "text"])
                 _csv_write(out / "val.csv", rows_v, ",", ["path", "text"])
                 extra = {"sample_rate": 16000, "train": len(rows_t), "val": len(rows_v)}
-            res = {"count": len(clips), "duration": round(sum(c.duration for c in clips), 2), "max_peak_db": round(max(peaks), 2), **extra}
+            res = {"denoise": body.denoise, "count": len(clips), "duration": round(sum(c.duration for c in clips), 2), "max_peak_db": round(max(peaks), 2), **extra}
         res.update(kind=body.kind, dir=str(out), name=out.name)
         job.update(result=res)
         _emit(job, stage="Tamam", pct=100, status="done")
