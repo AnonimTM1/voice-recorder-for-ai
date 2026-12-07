@@ -29,7 +29,7 @@ export interface LongMarker { id: number; t: number; kind: "m" | "again"; label:
 export interface LongChapter {
   id: number; idx: number; name: string; title: string; status: "todo" | "recording" | "recorded" | "aligned";
   duration: number; page_from: number; page_to: number; paragraphs: number; words: number; markers: number; low: number;
-  sample_rate: number; channels: number; bit_depth: string;
+  sample_rate: number; channels: number; bit_depth: string; origin?: string;
   align: { state: "idle" | "queued" | "running" | "done" | "error" | "cancelled"; progress: number; step: number; detail: string; error: string };
 }
 export interface LongDetail extends LongChapter {

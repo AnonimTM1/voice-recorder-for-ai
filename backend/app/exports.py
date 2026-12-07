@@ -22,7 +22,7 @@ import audioops as A
 
 from . import clips as C
 from .db import manager
-from .models import Clip
+from .models import Clip, LongRecording, Segment
 
 router = APIRouter()
 jobs: dict[str, dict] = {}
@@ -110,6 +110,14 @@ def _run(job: dict, body: ExportBody) -> None:
                 rows_v = [[f"wavs/{c.filename}", _line(c.text or "")] for c in clips if c.filename in val]
                 _csv_write(out / "train.csv", rows_t, ",", ["path", "text"])
                 _csv_write(out / "val.csv", rows_v, ",", ["path", "text"])
+                # kitapdan gelen klipler üçin segment_id → bap ady = «source» (wav2vec2 betigi wideo boýunça bölýär)
+                with manager.session() as s:
+                    seg2rec = {g.id: g.recording_id for g in s.exec(select(Segment)).all()}
+                    rec_name = {r.id: r.name for r in s.exec(select(LongRecording)).all()}
+                rows_f = [[f"studio/{c.filename}", _line(c.text or "").lower(), round(c.duration, 3),
+                           f"studio:{rec_name.get(seg2rec.get(c.segment_id), 'sozlem')}"] for c in clips]
+                # train_colab.py (--csv) formaty: audio,text,duration,source. Sesler wavs/ -> <work-dir>/audio/data/studio/
+                _csv_write(out / "final_part.csv", rows_f, ",", ["audio", "text", "duration", "source"])
                 extra = {"sample_rate": 16000, "train": len(rows_t), "val": len(rows_v)}
             res = {"denoise": body.denoise, "count": len(clips), "duration": round(sum(c.duration for c in clips), 2), "max_peak_db": round(max(peaks), 2), **extra}
         res.update(kind=body.kind, dir=str(out), name=out.name)

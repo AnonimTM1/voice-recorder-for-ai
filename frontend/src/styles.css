@@ -137,3 +137,4 @@ input[type="range"] { accent-color: var(--text); }
 .devbar b { color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-right: 4px; }
 .devbar button { height: 22px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--border-3); background: transparent; color: var(--text-3); font-size: 11px; }
 .devbar button.on { background: var(--border-2); color: var(--text-hi); }
+.modal:has(.wide-modal) { max-width: 780px; }

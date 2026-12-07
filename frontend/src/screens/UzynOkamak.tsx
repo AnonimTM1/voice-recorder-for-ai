@@ -96,7 +96,8 @@ export function UzynOkamak() {
   const go = useUI((s) => s.go);
   const openModal = useUI((s) => s.openModal);
   const closeModal = useUI((s) => s.closeModal);
-  const { source, chapters, loaded, selected, detail, select } = useLong();
+  const { source, loaded, selected, detail, select } = useLong();
+  const chapters = useLong((s) => s.chapters).filter((c) => c.origin !== "import");
   const R = useRec();
   const mic = useMic((m) => m.status);
   const micRate = useMic((m) => m.rate);

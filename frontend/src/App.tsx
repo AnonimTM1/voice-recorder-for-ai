@@ -9,6 +9,7 @@ import { ModalHost, ToastHost, Kbd } from "./components/ui";
 import { Panel } from "./screens/Panel";
 import { SozlemYazgysy } from "./screens/SozlemYazgysy";
 import { UzynOkamak } from "./screens/UzynOkamak";
+import { SesliKitap } from "./screens/SesliKitap";
 import { VeriSeti } from "./screens/VeriSeti";
 import { Denlesdirme } from "./screens/Denlesdirme";
 import { Mikrofon } from "./screens/Mikrofon";
@@ -67,6 +68,7 @@ export default function App() {
       {route === "panel" && <Panel />}
       {route === "sozlem" && <SozlemYazgysy />}
       {route === "uzyn" && <UzynOkamak />}
+      {route === "kitap" && <SesliKitap />}
       {route === "toplum" && <VeriSeti />}
       {route === "denles" && <Denlesdirme />}
       {route === "mikrofon" && <Mikrofon />}

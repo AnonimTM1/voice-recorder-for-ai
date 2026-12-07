@@ -15,6 +15,7 @@ from pydantic import BaseModel
 
 from . import clips as clips_mod
 from . import aligning as aligning_mod
+from . import bookimport as bookimport_mod
 from . import exports as exports_mod
 from . import longform as longform_mod
 from . import records as records_mod
@@ -74,6 +75,7 @@ app.include_router(records_mod.router)
 app.include_router(exports_mod.router)
 app.include_router(longform_mod.router)
 app.include_router(aligning_mod.router)
+app.include_router(bookimport_mod.router)
 app.include_router(stats_mod.router)
 app.include_router(clips_mod.audio_router)
 app.include_router(longform_mod.audio_router)

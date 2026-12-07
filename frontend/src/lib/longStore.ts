@@ -23,7 +23,8 @@ export const useLong = create<Store>((set, get) => ({
       const sel = get().selected;
       const keep = sel != null && r.chapters.some((c) => c.id === sel);
       // ilkinji gezek: ýazylýan ýa-da ilkinji ýazylmadyk bap saýlanýar
-      const pick = keep ? sel : (r.chapters.find((c) => c.status === "recording") ?? r.chapters.find((c) => c.status === "todo") ?? r.chapters[0])?.id ?? null;
+      const mine = r.chapters.filter((c) => c.origin !== "import");
+      const pick = keep && mine.some((c) => c.id === sel) ? sel : (mine.find((c) => c.status === "recording") ?? mine.find((c) => c.status === "todo") ?? mine[0])?.id ?? null;
       set({ source: r.source, chapters: r.chapters, loaded: true, selected: pick });
       if (pick !== sel || !get().detail) await get().fetchDetail();
     } catch { set({ loaded: true }); }

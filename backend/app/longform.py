@@ -90,7 +90,7 @@ def rec_dict(r: LongRecording, full: bool = False) -> dict:
     frames = frames_on_disk(r) if r.status in ("recording",) else 0
     dur = r.duration if r.status != "recording" else (frames / r.sample_rate if r.sample_rate else 0.0)
     d = {
-        "id": r.id, "idx": r.idx, "name": r.name, "title": r.title, "status": r.status, "duration": round(dur, 2),
+        "id": r.id, "idx": r.idx, "name": r.name, "title": r.title, "origin": r.origin, "status": r.status, "duration": round(dur, 2),
         "page_from": r.page_from, "page_to": r.page_to, "paragraphs": len(paras), "source_id": r.source_id,
         "words": len(r.text.split()), "sample_rate": r.sample_rate, "channels": r.channels, "bit_depth": r.bit_depth,
         "markers": len(_loads(r.markers, [])),

@@ -1,12 +1,13 @@
 import { create } from "zustand";
 
-export type Route = "panel" | "sozlem" | "uzyn" | "toplum" | "denles" | "mikrofon" | "sazlama";
-export const ROUTES: Route[] = ["panel", "sozlem", "uzyn", "toplum", "denles", "mikrofon", "sazlama"];
+export type Route = "panel" | "sozlem" | "uzyn" | "kitap" | "toplum" | "denles" | "mikrofon" | "sazlama";
+export const ROUTES: Route[] = ["panel", "sozlem", "uzyn", "kitap", "toplum", "denles", "mikrofon", "sazlama"];
 
 export const TITLES: Record<Route, string> = {
   panel: "Panel",
   sozlem: "Sözlem ýazgysy",
   uzyn: "Uzyn okamak",
+  kitap: "Sesli kitap",
   toplum: "Maglumat toplumy",
   denles: "Deňleşdirme",
   mikrofon: "Mikrofon",

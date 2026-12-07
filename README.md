@@ -64,6 +64,7 @@ Ses dosyaları asla geri dönüşsüz silinmez veya üzerine yazılmaz: kırpma/
 | **Panel** | Toplam süre/hedef, klip sayıları (OK/Uyarı/Ret), ortalama süre, bugünkü seans, süre histogramı, son 7 gün, oda gürültüsü; «Ýazga dowam et» son kullandığınız moda gider. WebSocket ile canlı. |
 | **Sözlem ýazgysy** | PDF/.txt yükle → cümleler. Süzgüçler (min/max kelime, rakam), rastgele/sıralı mod. `Space` başlat/durdur, `Enter` kabul, `R` tekrar, `→` geç, `P` dinle, `E` metni düzenle. Kabulde baş/son sessizlik ~150 ms pay bırakılarak kırpılır. |
 | **Uzyn okamak** | PDF/.txt → bölümler (PDF içindekilerinden, yoksa sayfa aralığı veya başlık kalıbı ile). `Space` duraklat/devam, `↓/↑` sonraki/önceki cümle, `M` işaretçi, `R` «son cümleyi tekrar okudum», `P` son 8 sn'yi dinle, `E` bölüm metnini düzenle, `Enter` bölümü tamamla. Ses her **5 sn'de bir** `long/bap-NN.wav` dosyasına eklenir; sayfa yenilense/tarayıcı çökse ses diskte kalır ve «Dowam et» ile devam edilir. |
+| **Sesli kitap** | Hazır sesli kitabı (mp3/wav/flac/ogg/m4a…) ve metnini içe aktarır (**ayrı menü**; «Uzyn okamak» listesinde görünmez). 4 adım: ① sesin başını/sonunu kes (dalga formunda nokta koy, dinleyerek doğrula; özgün kopya `long/.orig/` içinde) ② metin editörü ③ hizalamaya gönder (MMS_FA) ④ STT dışa aktarma. Sonra Deňleşdirme ekranında segmentler gözden geçirilip klip olur. |
 | **Deňleşdirme** | Bölümü MMS_FA ile cümlelere böler. Segment sınırlarını sürükleyin; `J` birleştir, `S` böl, `Del` sil, `P` dinle, `←/→` segment. «Tassykla we maglumat toplumyna goş» segmentleri `clips/` içine WAV+TXT olarak keser. CLI: aşağıya bakın. |
 | **Maglumat toplumy** | Klip tablosu, arama/filtre, satır içi metin düzenleme, wavesurfer kırpma, toplu normalize, dışa aktarma. |
 | **Mikrofon** | Cihaz, örnekleme hızı, kazanç, seviye ölçer, oda sessizlik testi (< −60 dB iyi, −60…−50 kabul edilebilir, > −50 kötü). |
@@ -88,6 +89,29 @@ python -m align bap-01.wav bap-01.txt cikti_klasoru [--conf 0.7] [--lang tuk] [-
 ```
 
 Çıktı: `<ad>_0001.wav/.txt …`, `segments.csv` (`idx|file|start|end|confidence|flag|text`), `segments.json` (kelime zamanlarıyla).
+
+## Sesli kitap → STT veri seti
+
+`Sesli kitap` menüsü, programda kaydedilmemiş hazır sesli kitapları eğitim kliplerine çevirir:
+
+1. **İçe aktar**: ses (mp3, wav, flac, ogg, opus, m4a, aac…) + metin (.txt / .pdf ya da yapıştır). Ses mono 16 bit WAV olarak `long/bap-NN.wav` yapılır; özgün dosya `sources/audio/` içinde kalır. soundfile okuyamazsa `imageio-ffmpeg` (ffmpeg) kullanılır. Metinde boş satır yoksa her satır bir paragraf sayılır.
+2. **Sesi kes**: baştaki tanıtımı / sondaki reklamı ayırır. Kesmeden önce `long/.orig/<bap>__pre-trim_*.wav` kopyası alınır. Klipleri veri setine eklenmiş bölüm kesilemez.
+3. **Metin**: seste okunmayan başlık/sayfa numarasını silmek için.
+4. **Hizalama**: olağan MMS_FA akışı. Güveni düşük segmentler sarı işaretlenir; Deňleşdirme ekranında gözden geçirilip «Tassykla we maglumat toplumyna goş» ile klip yapılır.
+5. **STT dışa aktarma**: `exports/stt_<tarih>/` içine 16 kHz WAV'lar, `train.csv`/`val.csv` ve **`final_part.csv`** (`audio,text,duration,source`; `source` = `studio:<bap>`) yazar.
+
+> Hizalama motoru (`align/engine.py`): pencereye sığandan fazla metin alınmaz (`MAX_CHARS_PER_FRAME`) ve imkânsız hızda (> `MAX_CPS` harf/sn) «sıkıştırılmış» cümleler onaylanmayıp sonraki pencereye bırakılır. Sentetik testte (80 sn, 14 cümle) sınır hatası ortalama 0,22 sn (en çok 0,27 sn; 120 ms pay dahil).
+
+### wav2vec2 eğitimine eklemek
+
+`final_part.csv`, Türkmence STT eğitim betiğinin (`train_colab.py --csv`) formatındadır. Sesler `<work-dir>/audio/data/studio/` altına kopyalanır ve tabloya yeni bir csv olarak eklenir (özgün csv değişmez):
+
+```bash
+python scripts/merge_extra.py --export <proje>/exports/stt_YYYYMMDD_HHMMSS --csv final.csv --work-dir data/full --out final_plus.csv
+python train_colab.py --csv final_plus.csv --work-dir data/full ...
+```
+
+Dışa aktarma kümülatiftir (her seferinde tüm klipler yazılır); `merge_extra.py` yalnızca tabloda olmayan yeni klipleri ekler. `merge_extra.py` eğitim deposundadır (`scripts/`), bu repoda değildir.
 
 ## Dışa aktarılan formatlar
 
@@ -115,7 +139,7 @@ espeak-ng'de Türkmence yoksa yakın bir dil (ör. `tr`) deneyin veya piper1-gpl
 
 ## Testler
 
-Sunucusuz: `python backend/tests/test_sentences.py`, `test_long.py`, `test_align_api.py`; MMS_FA modeliyle: `test_align_pipeline.py <ses.wav> <metin.txt> [<tekrarli.wav>]`.
+Sunucusuz: `python backend/tests/test_sentences.py`, `test_long.py`, `test_align_api.py`, `test_bookimport.py`; MMS_FA modeliyle: `test_align_pipeline.py <ses.wav> <metin.txt> [<tekrarli.wav>]`.
 Sunucu açıkken (`./dev.ps1`): `backend/tests/live_*.py`; Edge + sahte mikrofonla UI testleri: `ui_record.py`, `ui_export.py`, `ui_long.py`, `ui_e2e.py <ses.wav> <metin.txt>` (Edge'in `--use-fake-device-for-media-stream` bayrağıyla açılır; ekran görüntüleri `shots/` içine yazılır).
 
 ## Geliştirme için tasarım durumları

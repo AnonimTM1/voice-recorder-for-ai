@@ -25,6 +25,8 @@ WIN_S = 30.0                 # emission penjiresi
 CTX_S = 1.0                  # emission kontekst
 ALIGN_WIN_S = 45.0           # deňleşdirme penjiresi
 COMMIT_MARGIN_S = 6.0        # penjiräniň soňky 6 sek-ynda tamamlanmadyk sözlemler indiki penjirä
+MAX_CHARS_PER_FRAME = 0.32   # penjirä girýän tekstiň çägi (~16 harp/sek); ondan köp tekst sese sygmaýar we «gysylýar»
+MAX_CPS = 28.0               # sözlemiň hasaplanan okalyş tizligi (harp/sek); ondan ýokary bolsa gysylan hasaplanýar we kabul edilmeýär
 
 
 class Cancelled(Exception):
@@ -173,7 +175,7 @@ def align_sentences(em: torch.Tensor, sents: list[Sent], dictionary: dict[str, i
         take, chars = [], 0
         for si in range(p, len(sents)):
             c = sum(len(w.norm) for w in sents[si].words)
-            if take and chars + c > 0.45 * frames:
+            if take and chars + c > MAX_CHARS_PER_FRAME * frames:
                 break
             take.append(si)
             chars += c
@@ -202,6 +204,11 @@ def align_sentences(em: torch.Tensor, sents: list[Sent], dictionary: dict[str, i
                 continue
             end_fr = max(b for _, _, b, _ in ws)
             if not final and end_fr > frames - margin_fr and committed > 0:
+                break
+            # gysylan sözlem: sese sygmaýan tekst penjirä dykylsa, sözlem mümkin däl tizlikde «okalýar» → kabul etme, indiki penjirä goý
+            span_s = (end_fr - min(a for _, a, _, _ in ws)) * FRAME_S
+            n_chars = sum(len(w.norm) for w in sents[si].words)
+            if committed > 0 and n_chars / max(span_s, 0.2) > MAX_CPS:
                 break
             for wi, a, b, sc in ws:
                 wt = results[si].words[wi]

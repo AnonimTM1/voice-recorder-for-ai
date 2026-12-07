@@ -26,6 +26,7 @@ const NAV: { title: string; items: { r: Route; label: string; icon: IconName; ri
     { r: "uzyn", label: "Uzyn okamak", icon: "book" },
   ] },
   { title: "Maglumat", items: [
+    { r: "kitap", label: "Sesli kitap", icon: "book" },
     { r: "toplum", label: "Maglumat toplumy", icon: "db", right: <span className="nav-count">1 732</span> },
     { r: "denles", label: "Deňleşdirme", icon: "align" },
   ] },

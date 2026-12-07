@@ -89,6 +89,7 @@ class LongRecording(SQLModel, table=True):
     bit_depth: str = "16"
     # todo | recording | recorded | aligned
     status: str = "todo"
+    origin: str = ""          # "" = programmada ýazylan; "import" = taýýar sesli kitap (Sesli kitap ekrany)
     markers: str = "[]"       # JSON: [{id, t, kind: m|again, label}]
     para_marks: str = "[]"    # JSON: [{p, t}] paragraf başlanan wagt (sek)
     # hizalama işi: idle | queued | running | done | error | cancelled
