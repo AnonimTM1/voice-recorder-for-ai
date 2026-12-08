@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from fastapi.responses import FileResponse, Response, StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy import func, or_
 from sqlmodel import Session, select
@@ -31,37 +31,46 @@ Broadcast = Callable[[str, Optional[dict]], "asyncio.Future | None"]
 
 
 def wav_response(path: Path, request: Request, media_type: str = "audio/wav"):
-    """Range (206) bilen faýl hyzmaty — Starlette-iň köne wersiýalarynda FileResponse Range bilmeýär."""
-    size = path.stat().st_size
+    """Range (206) bilen faýl hyzmaty.
+
+    Faýl diňe her bölek okalanda açylýar: Windows-da açyk faýly çalşyp/göçürip bolmaýar, brauzer bolsa
+    (duruzylan pleýer) birikmäni uzak saklap bilýär — kesmek, pozmak, täzeden ýazmak şonda ýykylýardy."""
+    st = path.stat()
+    size = st.st_size
     hdr = {"Accept-Ranges": "bytes", "Cache-Control": "no-cache"}
     rng = request.headers.get("range")
-    if not rng:
-        return FileResponse(path, media_type=media_type, headers=hdr)
-    import re as _re
-    m = _re.fullmatch(r"bytes=(\d*)-(\d*)", rng.strip())
-    if not m or (not m.group(1) and not m.group(2)):
-        return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
-    if m.group(1):
-        a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else size - 1
-    else:
-        n = int(m.group(2)); a = max(0, size - n); b = size - 1
-    b = min(b, size - 1)
-    if a > b or a >= size:
-        return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+    a, b, status = 0, size - 1, 200
+    if rng:
+        import re as _re
+        m = _re.fullmatch(r"bytes=(\d*)-(\d*)", rng.strip())
+        if not m or (not m.group(1) and not m.group(2)):
+            return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+        if m.group(1):
+            a = int(m.group(1)); b = int(m.group(2)) if m.group(2) else size - 1
+        else:
+            n = int(m.group(2)); a = max(0, size - n); b = size - 1
+        b = min(b, size - 1)
+        if a > b or a >= size:
+            return Response(status_code=416, headers={"Content-Range": f"bytes */{size}"})
+        status = 206
+        hdr["Content-Range"] = f"bytes {a}-{b}/{size}"
 
     def gen():
-        with path.open("rb") as f:
-            f.seek(a)
-            left = b - a + 1
-            while left > 0:
-                chunk = f.read(min(1024 * 1024, left))
-                if not chunk:
-                    break
-                left -= len(chunk)
-                yield chunk
+        pos = a
+        while pos <= b:
+            now = path.stat()
+            if (now.st_mtime_ns, now.st_size) != (st.st_mtime_ns, size):
+                return   # faýl arada çalşyldy: köne we täze baýtlary garyşdyrma, brauzer täzeden sorar
+            with path.open("rb") as f:
+                f.seek(pos)
+                chunk = f.read(min(1024 * 1024, b - pos + 1))
+            if not chunk:
+                return
+            pos += len(chunk)
+            yield chunk
 
-    return StreamingResponse(gen(), status_code=206, media_type=media_type,
-                             headers={**hdr, "Content-Range": f"bytes {a}-{b}/{size}", "Content-Length": str(b - a + 1)})
+    return StreamingResponse(gen(), status_code=status, media_type=media_type,
+                             headers={**hdr, "Content-Length": str(b - a + 1)})
 
 
 def effective_status(c: Clip) -> str:
@@ -516,7 +525,7 @@ def bulk(body: BulkBody):
 
 @audio_router.get("/audio/{cid}")
 def audio(cid: int, request: Request):
-    """WAV hyzmaty; Starlette FileResponse Range (206) goldaýar — brauzer/wavesurfer üçin."""
+    """WAV hyzmaty (Range 206) — brauzer/wavesurfer üçin; wav_response serediň."""
     proj = _proj()
     with manager.session() as s:
         c = _get(s, cid)

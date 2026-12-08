@@ -17,4 +17,9 @@ fi
 BACK=$!
 trap 'kill $BACK 2>/dev/null' EXIT INT TERM
 echo "Backend:  http://127.0.0.1:8000   Frontend: http://localhost:5173"
+# ./dev.sh --lan : ýerli torda (telefon/başga kompýuter) diňe görmek üçin; backend 127.0.0.1-de galýar
+if [ "$1" = "--lan" ]; then
+  export SES_LAN=1
+  for ip in $(hostname -I 2>/dev/null); do echo "Ýerli tor: http://$ip:5173"; done
+fi
 cd "$ROOT/frontend" && npm run dev

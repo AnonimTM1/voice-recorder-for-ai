@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 import unicodedata
 from datetime import datetime
 from pathlib import Path
@@ -32,6 +33,18 @@ router = APIRouter()
 MAX_AUDIO = 3 * 1024 * 1024 * 1024
 AUDIO_EXT = {".mp3", ".wav", ".flac", ".ogg", ".oga", ".opus", ".m4a", ".aac", ".wma", ".mp4", ".webm"}
 BLOCK = 1 << 20
+
+
+def _replace(tmp: Path, dest: Path, tries: int = 10) -> None:
+    """os.replace; Windows-da faýl gysga wagtlyk gulply bolsa (okaýan, antivirus) gaýtadan synanyşýar."""
+    for i in range(tries):
+        try:
+            os.replace(tmp, dest)
+            return
+        except PermissionError:
+            if i == tries - 1:
+                raise HTTPException(409, f"{dest.name} başga programmada açyk. Pleýeri ýa-da ony ulanýan programmany ýapyp, täzeden synanyşyň.")
+            time.sleep(0.3)
 
 
 # ---------------------------------------------------------------- ses → mono 16-bit WAV
@@ -74,7 +87,7 @@ def to_wav(src: Path, dest: Path) -> tuple[int, float]:
             if p.returncode != 0 or not tmp.exists():
                 raise ValueError(f"Ses okalmady: {p.stderr.strip()[:200] or e1}") from e1
             out = (sf.info(str(tmp)).samplerate, sf.info(str(tmp)).duration)
-        os.replace(tmp, dest)
+        _replace(tmp, dest)
         return out
     finally:
         tmp.unlink(missing_ok=True)
@@ -221,7 +234,7 @@ def trim(rid: int, body: TrimBody):
                     break
                 w.write(x)
                 left -= len(x)
-        os.replace(tmp, p)
+        _replace(tmp, p)
     finally:
         tmp.unlink(missing_ok=True)
 

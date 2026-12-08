@@ -23,9 +23,11 @@ Hizalama (Uzyn okamak → Deňleşdirme) `torchaudio.pipelines.MMS_FA` ve `torch
 
 ```bash
 # CPU
-pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-# NVIDIA GPU (CUDA 12.1)
-pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+pip install uroman
+# NVIDIA GPU (CUDA 12.6; Python 3.13 üçin cu121 paketi ýok)
+pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu126
+pip install uroman
 ```
 
 Ilk hizalamada MMS_FA modeli (≈1,2 GB) `~/.cache/torch/hub/checkpoints/model.pt` olarak indirilir. Ağ yavaşsa dosyayı elle indirip bu yola koyabilirsiniz

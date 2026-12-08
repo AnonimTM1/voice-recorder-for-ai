@@ -106,6 +106,12 @@ export const useMic = create<MicStore>((set, get) => ({
     await useSettings.getState().load();
     if (!useSettings.getState().s) { started = false; return; }
 
+    // HTTP bilen LAN adresinden açylanda brauzer mikrofony bermeýär (navigator.mediaDevices ýok): diňe görmek mümkin
+    if (!navigator.mediaDevices) {
+      set({ status: "error", error: "Mikrofon diňe localhost ýa-da HTTPS arkaly işleýär" });
+      return;
+    }
+
     engine.onLevel((l) => useLevel.setState(l));
     engine.onLost(async (partial: Captured | null) => {
       const label = get().label;
